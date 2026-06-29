@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="roxo_base">#C230FB</color>
+    <color name="roxo_transparente">#4DC230FB</color>
+    <color name="gradiente_inicio">#D366FE</color>
+    <color name="gradiente_meio">#A134CC</color>
+    <color name="gradiente_fim">#7A19A1</color>
+</resources>

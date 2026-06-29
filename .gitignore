@@ -1,0 +1,40 @@
+# Arquivos de Build e Gradle
+.gradle/
+build/
+/build
+/captures
+captures/
+
+# Configurações Locais e Senhas (MUITO IMPORTANTE)
+local.properties
+/local.properties
+*.jks
+*.keystore
+google-services.json
+
+# Arquivos gerados pelo Android (Compilação)
+*.aab
+*.apk
+output-metadata.json
+.externalNativeBuild/
+.externalNativeBuild
+.cxx/
+.cxx
+*.hprof
+
+# Arquivos do Sistema Operacional e Logs
+*.log
+.DS_Store
+
+# Configurações do Android Studio / IntelliJ / IDE
+*.iml
+.idea/
+/./idea/caches
+/./idea/libraries
+/./idea/modules.xml
+/./idea/workspace.xml
+/./idea/navEditor.xml
+/./idea/assetWizardSettings.xml
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
