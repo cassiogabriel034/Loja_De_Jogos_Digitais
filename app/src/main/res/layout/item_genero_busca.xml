@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tvGeneroBusca"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="6dp"
+    android:background="@drawable/bg_genero_tag"
+    android:paddingHorizontal="10dp"
+    android:paddingVertical="4dp"
+    android:text="Gênero"
+    android:textColor="#DB81FF"
+    android:textSize="10sp"
+    android:fontFamily="@font/pixelifysans_semibold"/>

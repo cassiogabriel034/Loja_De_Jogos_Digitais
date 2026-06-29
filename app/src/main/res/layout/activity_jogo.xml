@@ -21,6 +21,22 @@
             android:layout_height="wrap_content"
             android:paddingBottom="24dp">
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerAvaliacoes"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/lblAvaliacoesJogadores"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_avaliacao" />
+
             <TextView
                 android:id="@+id/txtTituloHeader"
                 android:layout_width="0dp"
@@ -400,21 +416,6 @@
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/grupoFazerAvaliacao" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerAvaliacoes"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="24dp"
-                android:nestedScrollingEnabled="false"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_avaliacao"
-                tools:itemCount="4"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblAvaliacoesJogadores" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
