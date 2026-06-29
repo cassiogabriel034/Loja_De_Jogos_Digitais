@@ -333,50 +333,60 @@
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <EditText
-                android:id="@+id/inputAvaliacao"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/grupoFazerAvaliacao"
                 android:layout_width="0dp"
-                android:layout_height="100dp"
-                android:layout_marginStart="24dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
-                android:layout_marginEnd="24dp"
-                android:background="@drawable/caixa_de_texto"
-                android:gravity="top|start"
-                android:hint="Deixe seu comentário..."
-                android:textColorHint="#888888"
-                android:textColor="#FFFFFF"
-                android:padding="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/caixaAnalises" />
+                app:layout_constraintTop_toBottomOf="@id/caixaAnalises">
 
-            <EditText
-                android:id="@+id/inputNota"
-                android:layout_width="120dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/caixa_de_texto"
-                android:gravity="center"
-                android:hint="Nota"
-                android:inputType="numberDecimal"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#888888"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+                <EditText
+                    android:id="@+id/inputAvaliacao"
+                    android:layout_width="0dp"
+                    android:layout_height="100dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:gravity="top|start"
+                    android:hint="Deixe seu comentário..."
+                    android:textColorHint="#888888"
+                    android:textColor="#FFFFFF"
+                    android:padding="12dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
-            <Button
-                android:id="@+id/btnEnviarAvaliacao"
-                android:layout_width="120dp"
-                android:layout_height="50dp"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="24dp"
-                android:background="@drawable/button_cadastrar"
-                android:fontFamily="@font/pixelifysans_semibold"
-                android:text="ENVIAR"
-                android:textColor="#FAEEFF"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+                <EditText
+                    android:id="@+id/inputNota"
+                    android:layout_width="120dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:gravity="center"
+                    android:hint="Nota"
+                    android:inputType="numberDecimal"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#888888"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+
+                <Button
+                    android:id="@+id/btnEnviarAvaliacao"
+                    android:layout_width="120dp"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="24dp"
+                    android:background="@drawable/button_cadastrar"
+                    android:fontFamily="@font/pixelifysans_semibold"
+                    android:text="ENVIAR"
+                    android:textColor="#FAEEFF"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/lblAvaliacoesJogadores"
@@ -389,7 +399,7 @@
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inputNota" />
+                app:layout_constraintTop_toBottomOf="@id/grupoFazerAvaliacao" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerAvaliacoes"
