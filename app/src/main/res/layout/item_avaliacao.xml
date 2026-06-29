@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="#575357"
+    app:cardCornerRadius="8dp"
+    app:strokeColor="#842BA8"
+    app:strokeWidth="3dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/imgAvatarAvaliacao"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/logo_usuario"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtNomeAvaliacao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/pixelifysans_regular"
+            android:text="Nome do Jogador"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toTopOf="@id/txtEmailAvaliacao"
+            app:layout_constraintEnd_toStartOf="@id/txtNota"
+            app:layout_constraintStart_toEndOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintTop_toTopOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/txtEmailAvaliacao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="@font/pixelifysans_regular"
+            android:text="email@jogador.com"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintEnd_toStartOf="@id/txtNota"
+            app:layout_constraintStart_toEndOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintTop_toBottomOf="@id/txtNomeAvaliacao" />
+
+        <TextView
+            android:id="@+id/txtNota"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:fontFamily="@font/pixelifysans_regular"
+            android:text="4.5"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintEnd_toStartOf="@id/iconeEstrela"
+            app:layout_constraintTop_toTopOf="@id/imgAvatarAvaliacao" />
+
+        <ImageView
+            android:id="@+id/iconeEstrela"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/icone_estrela"
+            app:layout_constraintBottom_toBottomOf="@id/txtNota"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/txtNota" />
+
+        <TextView
+            android:id="@+id/txtTextoAvaliacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/pixelifysans_regular"
+            android:text="Comentário sobre o jogo vai aqui. Muito bom, recomendo!"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            app:layout_constraintTop_toBottomOf="@id/imgAvatarAvaliacao" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
