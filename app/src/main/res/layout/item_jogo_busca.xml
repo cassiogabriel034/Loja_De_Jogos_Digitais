@@ -15,7 +15,7 @@
         android:layout_height="0dp"
         android:background="@color/white"
         android:scaleType="centerCrop"
-        android:src="@drawable/placeholder_jogo_se_houver"
+        android:src="@android:color/darker_gray"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintDimensionRatio="16:9"
         app:layout_constraintStart_toStartOf="parent"

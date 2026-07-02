@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#2A2626"
-    tools:context=".MainStoreActivity">
+    tools:context=".MainHomeActivity">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
                     android:id="@+id/txtBusca"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="20dp"
                     android:background="@drawable/caixa_de_texto"
                     android:fontFamily="@font/pixelifysans_regular"
                     android:hint="BUSCA...."
@@ -46,7 +46,7 @@
                     android:textColorHint="#66FFFFFF"
                     android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/btnPerfil"
+                    app:layout_constraintEnd_toStartOf="@+id/btn_Perfil"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -61,9 +61,9 @@
                     app:layout_constraintTop_toTopOf="@id/txtBusca" />
 
                 <ImageView
-                    android:id="@+id/btnPerfil"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:id="@+id/btn_Perfil"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
@@ -91,7 +91,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/banner_jogo_aleatorio" />
+                    android:src="@android:color/darker_gray" />
             </androidx.cardview.widget.CardView>
 
             <TextView
@@ -165,7 +165,7 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
-            android:id="@+id/menuBiblioteca"
+            android:id="@+id/icone_biblioteca"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -175,7 +175,7 @@
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
-            android:id="@+id/menuCompras"
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -185,7 +185,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/menuHome"
+            android:id="@+id/icone_home"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
@@ -196,7 +196,7 @@
             tools:ignore="TouchTargetSizeCheck" />
 
         <ImageView
-            android:id="@+id/menuPerfilFixo"
+            android:id="@+id/icone_usuario"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -207,7 +207,7 @@
             tools:ignore="TouchTargetSizeCheck" />
 
         <ImageView
-            android:id="@+id/menuAvaliacoes"
+            android:id="@+id/icone_avaliacoes"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"

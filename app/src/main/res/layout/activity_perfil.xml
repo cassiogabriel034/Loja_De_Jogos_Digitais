@@ -5,7 +5,8 @@
     android:id="@+id/tela_perfil"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#2A2626">
+    android:background="#2A2626"
+    tools:context=".PerfilActivity">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -278,7 +279,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/icone_home"
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"

@@ -1,28 +1,59 @@
 plugins {
     alias(libs.plugins.android.application)
+    // 1. Adicionamos o plugin do KSP (Substituto moderno do KAPT)
+    id("com.google.devtools.ksp") version "2.2.20-2.0.2"
+    alias(libs.plugins.kotlin.android)
 }
 
 android {
     namespace = "com.example.loja_de_jogos_digitais"
-    compileSdk = 35 // Alterado de 37 para 35
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.loja_de_jogos_digitais"
-        minSdk = 21
-        targetSdk = 35 // Alterado de 37 para 35
+        minSdk = 26
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
+    }
+    kotlinOptions {
+        jvmTarget = "11"
     }
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.cardview)
+    implementation(libs.core.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // Retrofit e Gson
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    // Glide
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // Room
+    val roomVersion = "2.6.1"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+
+    // 2. Usamos 'ksp' em vez de 'kapt' para compilar o Room
+    ksp("androidx.room:room-compiler:$roomVersion")
+    // Mude de 1.19.0 para 1.15.0
+    implementation("androidx.core:core-ktx:1.15.0")
+}
+
+configurations.all {
+    resolutionStrategy {
+        // Isso obriga o Gradle a usar a versão 1.15.0, ignorando a 1.19.0
+        force("androidx.core:core:1.15.0")
+        force("androidx.core:core-ktx:1.15.0")
+    }
 }

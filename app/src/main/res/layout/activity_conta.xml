@@ -479,7 +479,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/icone_home"
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"

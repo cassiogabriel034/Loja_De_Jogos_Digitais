@@ -5,7 +5,8 @@
     android:id="@+id/tela_biblioteca"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#2A2626">
+    android:background="#2A2626"
+    tools:context=".BibliotecaActivity">
 
     <TextView
         android:id="@+id/tvTituloBiblioteca"
@@ -41,6 +42,7 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imgLogoUsuario"
         tools:itemCount="4"
@@ -74,7 +76,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/icone_home"
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"

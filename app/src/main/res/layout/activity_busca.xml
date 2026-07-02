@@ -5,7 +5,8 @@
     android:id="@+id/tela_busca"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#2A2626">
+    android:background="#2A2626"
+    tools:context=".BuscaActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/searchBar"
@@ -86,6 +87,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
+            android:id="@+id/icone_biblioteca"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
