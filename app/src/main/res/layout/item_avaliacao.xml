@@ -15,7 +15,7 @@
         android:padding="12dp">
 
         <ImageView
-            android:id="@+id/imgAvatarAvaliacao"
+            android:id="@+id/view_avatar_avaliacao"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:src="@drawable/logo_usuario"
@@ -23,7 +23,7 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/txtNomeAvaliacao"
+            android:id="@+id/view_nome_avaliacao"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -31,14 +31,14 @@
             android:text="Nome do Jogador"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
-            app:layout_constraintBottom_toTopOf="@id/txtEmailAvaliacao"
-            app:layout_constraintEnd_toStartOf="@id/txtNota"
-            app:layout_constraintStart_toEndOf="@id/imgAvatarAvaliacao"
-            app:layout_constraintTop_toTopOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintBottom_toTopOf="@id/view_subnome_avaliacao"
+            app:layout_constraintEnd_toStartOf="@id/view_nota_avaliacao"
+            app:layout_constraintStart_toEndOf="@id/view_avatar_avaliacao"
+            app:layout_constraintTop_toTopOf="@id/view_avatar_avaliacao"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/txtEmailAvaliacao"
+            android:id="@+id/view_subnome_avaliacao"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -46,13 +46,13 @@
             android:text="email@jogador.com"
             android:textColor="#FFFFFF"
             android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="@id/imgAvatarAvaliacao"
-            app:layout_constraintEnd_toStartOf="@id/txtNota"
-            app:layout_constraintStart_toEndOf="@id/imgAvatarAvaliacao"
-            app:layout_constraintTop_toBottomOf="@id/txtNomeAvaliacao" />
+            app:layout_constraintBottom_toBottomOf="@id/view_avatar_avaliacao"
+            app:layout_constraintEnd_toStartOf="@id/view_nota_avaliacao"
+            app:layout_constraintStart_toEndOf="@id/view_avatar_avaliacao"
+            app:layout_constraintTop_toBottomOf="@id/view_nome_avaliacao" />
 
         <TextView
-            android:id="@+id/txtNota"
+            android:id="@+id/view_nota_avaliacao"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="4dp"
@@ -60,21 +60,21 @@
             android:text="4.5"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
-            app:layout_constraintBottom_toBottomOf="@id/imgAvatarAvaliacao"
+            app:layout_constraintBottom_toBottomOf="@id/view_avatar_avaliacao"
             app:layout_constraintEnd_toStartOf="@id/iconeEstrela"
-            app:layout_constraintTop_toTopOf="@id/imgAvatarAvaliacao" />
+            app:layout_constraintTop_toTopOf="@id/view_avatar_avaliacao" />
 
         <ImageView
             android:id="@+id/iconeEstrela"
             android:layout_width="14dp"
             android:layout_height="14dp"
             android:src="@drawable/icone_estrela"
-            app:layout_constraintBottom_toBottomOf="@id/txtNota"
+            app:layout_constraintBottom_toBottomOf="@id/view_nota_avaliacao"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/txtNota" />
+            app:layout_constraintTop_toTopOf="@id/view_nota_avaliacao" />
 
         <TextView
-            android:id="@+id/txtTextoAvaliacao"
+            android:id="@+id/view_comentario_avaliacao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -82,7 +82,7 @@
             android:text="Comentário sobre o jogo vai aqui. Muito bom, recomendo!"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/imgAvatarAvaliacao" />
+            app:layout_constraintTop_toBottomOf="@id/view_avatar_avaliacao" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

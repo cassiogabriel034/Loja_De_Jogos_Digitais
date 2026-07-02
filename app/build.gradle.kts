@@ -4,34 +4,14 @@ plugins {
 
 android {
     namespace = "com.example.loja_de_jogos_digitais"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 35 // Alterado de 37 para 35
 
     defaultConfig {
         applicationId = "com.example.loja_de_jogos_digitais"
-        minSdk = 28
-        targetSdk = 36
+        minSdk = 21
+        targetSdk = 35 // Alterado de 37 para 35
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
     }
 }
 

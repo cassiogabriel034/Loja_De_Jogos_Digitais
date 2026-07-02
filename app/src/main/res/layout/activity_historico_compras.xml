@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tela_historico_compras"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#2A2626">
@@ -13,9 +14,9 @@
         android:layout_margin="16dp"
         android:background="@drawable/caixa_de_texto_2"
         android:padding="8dp"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/iconSearch"
@@ -28,23 +29,23 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <EditText
-            android:id="@+id/etSearch"
+            android:id="@+id/edit_busca_compra"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@null"
-            android:hint="Busca compra..."
-            android:textColor="#FFFFFF"
-            android:textColorHint="#888888"
             android:fontFamily="@font/pixelifysans_semibold"
+            android:hint="Busca compra..."
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/icone_fecha"
             app:layout_constraintStart_toEndOf="@id/iconSearch"
-            app:layout_constraintEnd_toStartOf="@id/iconClose"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
-            android:id="@+id/iconClose"
+            android:id="@+id/icone_fecha"
             android:layout_width="20dp"
             android:layout_height="39dp"
             android:layout_marginEnd="20dp"
@@ -59,65 +60,69 @@
         android:id="@+id/layoutFiltros"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="16dp"
         android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
         android:gravity="center"
+        android:orientation="horizontal"
         android:weightSum="4"
-        app:layout_constraintTop_toBottomOf="@id/searchBar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/searchBar">
 
         <TextView
+            android:id="@+id/filtro_todos"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_filtro_ativo"
+            android:fontFamily="@font/pixelifysans_semibold"
+            android:paddingVertical="6dp"
             android:text="Todas"
-            android:textColor="#FFFFFF"
             android:textAlignment="center"
-            android:paddingVertical="6dp"
-            android:fontFamily="@font/pixelifysans_semibold"
-            android:textSize="13sp"/>
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
 
         <TextView
+            android:id="@+id/filtro_debito"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_filtro_inativo"
+            android:fontFamily="@font/pixelifysans_semibold"
+            android:paddingVertical="6dp"
             android:text="Débito"
-            android:textColor="#FFFFFF"
             android:textAlignment="center"
-            android:paddingVertical="6dp"
-            android:fontFamily="@font/pixelifysans_semibold"
-            android:textSize="13sp"/>
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
 
         <TextView
+            android:id="@+id/filtro_pix"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginEnd="4dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_filtro_inativo"
-            android:text="PIX"
-            android:textColor="#FFFFFF"
-            android:textAlignment="center"
-            android:paddingVertical="6dp"
             android:fontFamily="@font/pixelifysans_semibold"
-            android:textSize="13sp"/>
+            android:paddingVertical="6dp"
+            android:text="PIX"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
 
         <TextView
+            android:id="@+id/filtro_credito"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:background="@drawable/bg_filtro_inativo"
-            android:text="Crédito"
-            android:textColor="#FFFFFF"
-            android:textAlignment="center"
-            android:paddingVertical="6dp"
             android:fontFamily="@font/pixelifysans_semibold"
-            android:textSize="13sp"/>
+            android:paddingVertical="6dp"
+            android:text="Crédito"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -148,6 +153,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
+            android:id="@+id/icone_biblioteca"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -155,18 +161,23 @@
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
-            android:src="@drawable/icone_compras" /> <ImageView
-        android:layout_width="0dp"
-        android:layout_height="40dp"
-        android:layout_weight="1"
-        android:scaleType="fitCenter"
-        android:src="@drawable/icone_casa" />
+            android:src="@drawable/icone_compras" />
 
         <ImageView
+            android:id="@+id/icone_home"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_casa" />
+
+        <ImageView
+            android:id="@+id/icone_usuario"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -174,6 +185,7 @@
             android:src="@drawable/icone_usuario" />
 
         <ImageView
+            android:id="@+id/icone_avaliacoes"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"

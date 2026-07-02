@@ -43,7 +43,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/txtNomeUsuario"
+                    android:id="@+id/view_mome_usuario"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -52,14 +52,14 @@
                     android:text="NOME_USUARIO"
                     android:textColor="#FFFFFF"
                     android:textSize="15sp"
-                    app:layout_constraintBottom_toTopOf="@id/txtEmailUsuario"
+                    app:layout_constraintBottom_toTopOf="@id/view_email_usuario"
                     app:layout_constraintEnd_toStartOf="@+id/boxNivel"
                     app:layout_constraintStart_toEndOf="@+id/avatarUsuario"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/txtEmailUsuario"
+                    android:id="@+id/view_email_usuario"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -71,7 +71,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/boxNivel"
                     app:layout_constraintStart_toEndOf="@+id/avatarUsuario"
-                    app:layout_constraintTop_toBottomOf="@id/txtNomeUsuario" />
+                    app:layout_constraintTop_toBottomOf="@id/view_mome_usuario" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:id="@+id/boxNivel"
@@ -79,12 +79,13 @@
                     android:layout_height="70dp"
                     android:background="@drawable/button_cadastrar"
                     app:backgroundTint="@null"
+                    android:backgroundTint="@null"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <TextView
-                        android:id="@+id/text_nivel_usuario"
+                        android:id="@+id/view_nivel_usr"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
@@ -92,16 +93,17 @@
                         android:text="10"
                         android:textColor="#FAEEFF"
                         android:textSize="30sp"
-                        app:layout_constraintBottom_toTopOf="@id/txtLabelNivel"
+                        app:layout_constraintBottom_toTopOf="@id/label_nivel_usr"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintVertical_chainStyle="packed" />
 
                     <TextView
-                        android:id="@+id/txtLabelNivel"
+                        android:id="@+id/label_nivel_usr"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
                         android:fontFamily="@font/pixelifysans_semibold"
                         android:text="NÍVEL"
                         android:textColor="#80FAEEFF"
@@ -109,7 +111,7 @@
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/text_nivel_usuario" />
+                        app:layout_constraintTop_toBottomOf="@id/view_nivel_usr" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -138,7 +140,7 @@
                     android:padding="8dp">
 
                     <TextView
-                        android:id="@+id/text_jogos"
+                        android:id="@+id/view_num_jogos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -147,6 +149,7 @@
                         android:textSize="20sp" />
 
                     <TextView
+                        android:id="@+id/label_jogos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -169,7 +172,7 @@
                     android:padding="8dp">
 
                     <TextView
-                        android:id="@+id/text_avaliacoes"
+                        android:id="@+id/view_num_avaliacoes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -178,6 +181,7 @@
                         android:textSize="20sp" />
 
                     <TextView
+                        android:id="@+id/label_avaliacoes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -191,6 +195,7 @@
                     android:layout_height="wrap_content" />
 
                 <LinearLayout
+                    android:id="@+id/view_num_jogos"
                     android:layout_width="0dp"
                     android:layout_height="60dp"
                     android:layout_weight="1"
@@ -200,7 +205,7 @@
                     android:padding="8dp">
 
                     <TextView
-                        android:id="@+id/text_compras"
+                        android:id="@+id/view_num_compras"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -209,6 +214,7 @@
                         android:textSize="20sp" />
 
                     <TextView
+                        android:id="@+id/label_compras"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_medium"
@@ -457,6 +463,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
+            android:id="@+id/icone_biblioteca"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -464,6 +471,7 @@
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -471,6 +479,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
+            android:id="@+id/icone_home"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
@@ -478,6 +487,7 @@
             android:src="@drawable/icone_casa" />
 
         <ImageView
+            android:id="@+id/icone_usuario"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -485,6 +495,7 @@
             android:src="@drawable/icone_usuario" />
 
         <ImageView
+            android:id="@+id/icone_avaliacoes"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"

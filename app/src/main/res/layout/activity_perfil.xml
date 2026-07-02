@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tela_perfil"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2A2626">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigationGroup">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tvTituloPerfil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="40dp"
+                android:fontFamily="@font/pixelifysans_medium"
+                android:text="MINHA CONTA"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/boxNivel"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/button_cadastrar"
+                app:layout_constraintBottom_toBottomOf="@id/tvTituloPerfil"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvTituloPerfil">
+
+                <TextView
+                    android:id="@+id/view_nivel_usr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/pixelifysans_semibold"
+                    android:text="10"
+                    android:textColor="#FAEEFF"
+                    android:textSize="26sp"
+                    app:layout_constraintBottom_toTopOf="@id/label_nivel_usr"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView
+                    android:id="@+id/label_nivel_usr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/pixelifysans_semibold"
+                    android:text="NÍVEL"
+                    android:textColor="#80FAEEFF"
+                    android:textSize="12sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/view_nivel_usr" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:id="@+id/containerDados"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="32dp"
+                android:layout_marginEnd="24dp"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTituloPerfil">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/label_jogador"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="NOME DO JOGADOR"
+                        android:textColor="#80FAEEFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/view_nome_perfil"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Nome do Usuário Completo"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/label_email"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="E-MAIL"
+                        android:textColor="#80FAEEFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/view_email_perfil"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="usuario@email.com"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/label_telefone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="TELEFONE"
+                        android:textColor="#80FAEEFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/view_telefone_perfil"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="(11) 99999-9999"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/label_localizacao"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="LOCALIZAÇÃO"
+                        android:textColor="#80FAEEFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/view_localizacao_perfil"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="São Paulo, Brasil"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:background="@drawable/caixa_de_texto"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/label_cpf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="CPF"
+                        android:textColor="#80FAEEFF"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/view_cpf_perfil"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="123.456.789-00"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnApagarConta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:backgroundTint="#FF4D4D"
+                android:fontFamily="@font/pixelifysans_semibold"
+                android:text="APAGAR CONTA"
+                android:textColor="#FFFFFF"
+                app:layout_constraintEnd_toEndOf="@id/containerDados"
+                app:layout_constraintStart_toStartOf="@id/containerDados"
+                app:layout_constraintTop_toBottomOf="@id/containerDados" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomNavigationGroup"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#1A1717"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:weightSum="5"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/icone_biblioteca"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_biblioteca" />
+
+        <ImageView
+            android:id="@+id/icone_compras"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_compras" />
+
+        <ImageView
+            android:id="@+id/icone_home"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_casa" />
+
+        <ImageView
+            android:id="@+id/icone_usuario"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_usuario"
+            app:tint="#DB81FF" />
+
+        <ImageView
+            android:id="@+id/icone_avaliacoes"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/icone_pesquisa" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

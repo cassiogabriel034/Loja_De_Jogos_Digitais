@@ -50,7 +50,7 @@
         app:layout_constraintTop_toBottomOf="@id/appTitle" />
 
     <EditText
-        android:id="@+id/username"
+        android:id="@+id/edit_usuario"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginStart="30dp"
@@ -83,10 +83,10 @@
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/username" />
+        app:layout_constraintTop_toBottomOf="@id/edit_usuario" />
 
     <EditText
-        android:id="@+id/password"
+        android:id="@+id/edit_senha_l"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginStart="30dp"
@@ -106,6 +106,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/lblSenha" />
 
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="edit_usuario" />
+
     <Button
         android:id="@+id/btnEntrar"
         android:layout_width="220dp"
@@ -119,7 +125,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/password" />
+        app:layout_constraintTop_toBottomOf="@id/edit_senha_l" />
 
     <View
         android:id="@+id/lineLeft"

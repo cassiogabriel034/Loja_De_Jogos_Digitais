@@ -44,11 +44,24 @@
         android:text="Última Sessão"
         android:textColor="#FFFFFF"
         android:textSize="12sp"
-        app:layout_constraintBottom_toTopOf="@id/tvDataUltimaSessao"
+        app:layout_constraintBottom_toTopOf="@id/view_data_sessao"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
-        android:id="@+id/tvDataUltimaSessao"
+        android:id="@+id/label_numero_copias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="2dp"
+        android:fontFamily="@font/pixelifysans_medium"
+        android:text="Numero de Copias"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toTopOf="@+id/view_numero_copias"
+        app:layout_constraintStart_toEndOf="@+id/tvLabelUltimaSessao" />
+
+    <TextView
+        android:id="@+id/view_data_sessao"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
@@ -59,6 +72,18 @@
         android:textSize="11sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/view_numero_copias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:fontFamily="@font/pixelifysans_medium"
+        android:text="YY"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/label_numero_copias" />
 
     <ImageView
         android:id="@+id/btnPlayJogo"

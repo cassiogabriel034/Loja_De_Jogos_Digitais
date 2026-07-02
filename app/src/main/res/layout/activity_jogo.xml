@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tela_jogo"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#2A2626"
@@ -33,7 +34,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblAvaliacoesJogadores"
+                app:layout_constraintTop_toBottomOf="@id/label_avaliacoes_jogadores"
                 tools:itemCount="4"
                 tools:listitem="@layout/item_avaliacao" />
 
@@ -71,14 +72,14 @@
                 android:layout_marginEnd="24dp"
                 app:cardBackgroundColor="#00000000"
                 app:cardCornerRadius="0dp"
-                app:strokeColor="#FFFFFF"
-                app:strokeWidth="1.5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtTituloHeader">
+                app:layout_constraintTop_toBottomOf="@id/txtTituloHeader"
+                app:strokeColor="#FFFFFF"
+                app:strokeWidth="1.5dp">
 
                 <ImageView
-                    android:id="@+id/imgJogo"
+                    android:id="@+id/view_imagem_jogo"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
@@ -86,7 +87,7 @@
             </com.google.android.material.card.MaterialCardView>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerGeneros"
+                android:id="@+id/recycler_generos"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
@@ -94,14 +95,14 @@
                 android:layout_marginEnd="24dp"
                 android:orientation="horizontal"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:listitem="@layout/item_genero"
-                tools:itemCount="3"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardImagemJogo" />
+                app:layout_constraintTop_toBottomOf="@id/cardImagemJogo"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_genero" />
 
             <TextView
-                android:id="@+id/txtDescricao"
+                android:id="@+id/view_descricao"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
@@ -113,7 +114,7 @@
                 android:textSize="20sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/recyclerGeneros" />
+                app:layout_constraintTop_toBottomOf="@+id/recycler_generos" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/caixaInfo"
@@ -126,7 +127,7 @@
                 android:padding="12dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDescricao">
+                app:layout_constraintTop_toBottomOf="@id/view_descricao">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -135,8 +136,24 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/pixelifysans_semibold" android:text="Data de lançamento" android:textColor="#FFFFFF" android:textSize="15sp" />
-                    <TextView android:id="@+id/txtDataLancamento" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/pixelifysans_semibold" android:text="18 set. 2019" android:textColor="#FFFFFF" android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/label_lancamento"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Data de lançamento"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/view_lancamento"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="18 set. 2019"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -146,10 +163,43 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/pixelifysans_semibold" android:text="Developer:" android:textColor="#FFFFFF" android:textSize="15sp" />
-                    <TextView android:id="@+id/txtDeveloper" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/pixelifysans_semibold" android:text="Killmonday Games AB" android:textColor="#FFFFFF" android:textSize="15sp" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="@font/pixelifysans_semibold" android:text="Editora:" android:textColor="#FFFFFF" android:textSize="15sp" />
-                    <TextView android:id="@+id/txtEditora" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/pixelifysans_semibold" android:text="Killmonday Games A" android:textColor="#FFFFFF" android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/label_criadores"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Developer:"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/view_criadores"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Killmonday Games AB"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/label_publicadora"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Editora:"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/view_publicadora"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/pixelifysans_semibold"
+                        android:text="Killmonday Games A"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -181,7 +231,7 @@
                         android:src="@drawable/icone_dinheiro" />
 
                     <TextView
-                        android:id="@+id/txtPreco"
+                        android:id="@+id/view_preco_jogo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
@@ -192,7 +242,7 @@
                 </LinearLayout>
 
                 <Button
-                    android:id="@+id/btnComprar"
+                    android:id="@+id/btn_comprar"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -218,6 +268,7 @@
                 app:layout_constraintTop_toBottomOf="@id/grupoComprar">
 
                 <TextView
+                    android:id="@+id/view_presentear"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/pixelifysans_semibold"
@@ -225,21 +276,21 @@
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/btnPresentear"
+                    app:layout_constraintEnd_toStartOf="@id/btn_presentear"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <Button
-                    android:id="@+id/btnPresentear"
+                    android:id="@+id/btn_presentear"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
                     android:background="@drawable/bg_gradient_presentear"
-                    app:backgroundTint="@null"
                     android:backgroundTint="@null"
                     android:fontFamily="@font/pixelifysans_semibold"
                     android:text="Presentear"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
+                    app:backgroundTint="@null"
                     app:cornerRadius="5dp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -286,6 +337,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/view_posicao_avaliacoes"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/pixelifysans_semibold"
@@ -301,6 +353,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/view_titulo_jogo"
                         android:layout_width="150dp"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_semibold"
@@ -325,6 +378,7 @@
                         android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/view_nota_jogo"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/pixelifysans_semibold"
@@ -340,6 +394,7 @@
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/view_classifica_nota"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/pixelifysans_semibold"
@@ -359,7 +414,7 @@
                 app:layout_constraintTop_toBottomOf="@id/caixaAnalises">
 
                 <EditText
-                    android:id="@+id/inputAvaliacao"
+                    android:id="@+id/edit_avaliacao"
                     android:layout_width="0dp"
                     android:layout_height="100dp"
                     android:layout_marginStart="24dp"
@@ -367,15 +422,15 @@
                     android:background="@drawable/caixa_de_texto"
                     android:gravity="top|start"
                     android:hint="Deixe seu comentário..."
-                    android:textColorHint="#888888"
-                    android:textColor="#FFFFFF"
                     android:padding="12dp"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#888888"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <EditText
-                    android:id="@+id/inputNota"
+                    android:id="@+id/edit_nota_jogo"
                     android:layout_width="120dp"
                     android:layout_height="50dp"
                     android:layout_marginStart="24dp"
@@ -387,10 +442,10 @@
                     android:textColor="#FFFFFF"
                     android:textColorHint="#888888"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+                    app:layout_constraintTop_toBottomOf="@id/edit_avaliacao" />
 
                 <Button
-                    android:id="@+id/btnEnviarAvaliacao"
+                    android:id="@+id/btn_enviar_avaliacao"
                     android:layout_width="120dp"
                     android:layout_height="50dp"
                     android:layout_marginTop="12dp"
@@ -400,12 +455,12 @@
                     android:text="ENVIAR"
                     android:textColor="#FAEEFF"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/inputAvaliacao" />
+                    app:layout_constraintTop_toBottomOf="@id/edit_avaliacao" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
-                android:id="@+id/lblAvaliacoesJogadores"
+                android:id="@+id/label_avaliacoes_jogadores"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"

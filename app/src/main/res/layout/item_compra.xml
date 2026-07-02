@@ -9,8 +9,20 @@
     android:background="@drawable/caixa_exibir_4"
     android:padding="12dp">
 
+    <TextView
+        android:id="@+id/lavel_num_copias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/pixelifysans_semibold"
+        android:text="NUMERO DE COPIAS:"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        app:layout_constraintStart_toStartOf="@+id/layoutPagamento"
+        app:layout_constraintTop_toBottomOf="@+id/view_titulo" />
+
     <ImageView
-        android:id="@+id/imgJogo"
+        android:id="@+id/view_imagem_jogo"
         android:layout_width="120dp"
         android:layout_height="0dp"
         android:scaleType="centerCrop"
@@ -21,7 +33,7 @@
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
-        android:id="@+id/tvTitulo"
+        android:id="@+id/view_titulo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
@@ -29,12 +41,12 @@
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:fontFamily="@font/pixelifysans_semibold"
-        app:layout_constraintStart_toEndOf="@id/imgJogo"
-        app:layout_constraintEnd_toStartOf="@id/tvPreco"
+        app:layout_constraintStart_toEndOf="@id/view_imagem_jogo"
+        app:layout_constraintEnd_toStartOf="@id/view_preco"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/tvPreco"
+        android:id="@+id/view_preco"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="R$ 68,97"
@@ -44,50 +56,20 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvGeneros"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="4dp"
-        android:orientation="horizontal"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toTopOf="@+id/tvDeveloper"
-        app:layout_constraintEnd_toStartOf="@id/tvLabelCompradoEm"
-        app:layout_constraintStart_toEndOf="@id/imgJogo"
-        app:layout_constraintTop_toBottomOf="@id/tvTitulo"
-        tools:itemCount="3"
-        tools:listitem="@layout/item_genero_busca" />
-
     <TextView
-        android:id="@+id/tvLabelCompradoEm"
+        android:id="@+id/label_compra_data"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="COMPRADO EM:"
-        android:textColor="#AAAAAA"
-        android:textSize="10sp"
-        android:fontFamily="@font/pixelifysans_semibold"
         android:layout_marginTop="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvPreco" />
-
-    <TextView
-        android:id="@+id/tvDeveloper"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="4dp"
-        android:text="Developer: Witch Beam"
-        android:textColor="#FFFFFF"
-        android:textSize="12sp"
         android:fontFamily="@font/pixelifysans_semibold"
-        app:layout_constraintStart_toEndOf="@id/imgJogo"
-        app:layout_constraintEnd_toStartOf="@id/tvDataCompra"
-        app:layout_constraintTop_toBottomOf="@id/rvGeneros" />
+        android:text="COMPRADO EM:"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/view_preco" />
 
     <TextView
-        android:id="@+id/tvDataCompra"
+        android:id="@+id/view_compra_data"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="22/06/25"
@@ -95,14 +77,25 @@
         android:textSize="14sp"
         android:fontFamily="@font/pixelifysans_semibold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvLabelCompradoEm" />
+        app:layout_constraintTop_toBottomOf="@id/label_compra_data" />
+
+    <TextView
+        android:id="@+id/view_num_copias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/pixelifysans_semibold"
+        android:text="xx"
+        android:textColor="#DB81FF"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="@+id/lavel_num_copias"
+        app:layout_constraintTop_toBottomOf="@+id/lavel_num_copias" />
 
     <LinearLayout
         android:id="@+id/layoutPagamento"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="20dp"
         android:layout_marginBottom="8dp"
         android:background="#78488E"
         android:gravity="center"
@@ -111,7 +104,7 @@
         android:paddingVertical="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/layoutStatus"
-        app:layout_constraintTop_toBottomOf="@id/tvDeveloper">
+        app:layout_constraintTop_toBottomOf="@id/view_compra_data">
 
         <ImageView
             android:layout_width="16dp"

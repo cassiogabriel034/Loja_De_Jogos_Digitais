@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tela_busca"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#2A2626">
@@ -13,9 +14,9 @@
         android:layout_margin="16dp"
         android:background="@drawable/caixa_de_texto_2"
         android:padding="8dp"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/iconSearch"
@@ -29,23 +30,23 @@
             app:layout_constraintVertical_bias="0.5" />
 
         <EditText
-            android:id="@+id/etSearch"
+            android:id="@+id/edit_busca"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:background="@null"
-            android:hint="Pesquisar..."
-            android:textColor="#FFFFFF"
-            android:textColorHint="#888888"
             android:fontFamily="@font/pixelifysans_semibold"
+            android:hint="Pesquisar..."
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/icone_fecha"
             app:layout_constraintStart_toEndOf="@id/iconSearch"
-            app:layout_constraintEnd_toStartOf="@id/iconClose"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+            app:layout_constraintTop_toTopOf="parent" />
 
         <ImageView
-            android:id="@+id/iconClose"
+            android:id="@+id/icone_fecha"
             android:layout_width="20dp"
             android:layout_height="39dp"
             android:layout_marginEnd="14dp"
@@ -92,6 +93,7 @@
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
+            android:id="@+id/icone_compras"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -99,6 +101,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
+            android:id="@+id/icone_home"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
@@ -106,6 +109,7 @@
             android:src="@drawable/icone_casa" />
 
         <ImageView
+            android:id="@+id/icone_usuario"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -113,6 +117,7 @@
             android:src="@drawable/icone_usuario" />
 
         <ImageView
+            android:id="@+id/icone_avaliacoes"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"

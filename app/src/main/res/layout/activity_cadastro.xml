@@ -93,7 +93,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtNome" />
 
         <EditText
-            android:id="@+id/txtUsuario"
+            android:id="@+id/edit_usuario"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -125,10 +125,10 @@
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtUsuario" />
+            app:layout_constraintTop_toBottomOf="@id/edit_usuario" />
 
         <EditText
-            android:id="@+id/txtEmail"
+            android:id="@+id/edit_email"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -160,10 +160,10 @@
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtEmail" />
+            app:layout_constraintTop_toBottomOf="@id/edit_email" />
 
         <EditText
-            android:id="@+id/txtSenha"
+            android:id="@+id/edit_senha_c"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -195,10 +195,10 @@
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtSenha" />
+            app:layout_constraintTop_toBottomOf="@id/edit_senha_c" />
 
         <EditText
-            android:id="@+id/txtTelefone"
+            android:id="@+id/edit_telefone"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -230,10 +230,10 @@
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtTelefone" />
+            app:layout_constraintTop_toBottomOf="@id/edit_telefone" />
 
         <EditText
-            android:id="@+id/txtCpf"
+            android:id="@+id/edit_cpf"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -265,10 +265,10 @@
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtCpf" />
+            app:layout_constraintTop_toBottomOf="@id/edit_cpf" />
 
         <EditText
-            android:id="@+id/txtPais"
+            android:id="@+id/edit_pais"
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_marginStart="30dp"
@@ -299,7 +299,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtPais" />
+            app:layout_constraintTop_toBottomOf="@id/edit_pais" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
