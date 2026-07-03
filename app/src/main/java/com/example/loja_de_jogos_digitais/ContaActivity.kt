@@ -11,6 +11,10 @@ import com.example.loja_de_jogos_digitais.database.SessionManager
 import com.example.loja_de_jogos_digitais.database.AppDatabase
 import com.example.loja_de_jogos_digitais.database.SyncManager
 
+/**
+ * Activity responsável por exibir as informações da conta do usuário.
+ * Centraliza o acesso ao perfil, biblioteca, histórico de compras e avaliações.
+ */
 class ContaActivity : BaseNavigationActivity() {
 
     private lateinit var sessionManager: SessionManager
@@ -21,12 +25,11 @@ class ContaActivity : BaseNavigationActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conta)
 
-
         sessionManager = SessionManager(this)
         database = AppDatabase.getDatabase(this)
         syncManager = SyncManager(this)
 
-        // Força uma sincronização em background ao entrar na tela para atualizar contadores de forma transparente
+        // Sincroniza os dados remotamente ao abrir a tela para garantir informações atualizadas
         syncManager.sincronizarTudo {
             runOnUiThread { carregarDadosDoBancoLocal() }
         }
@@ -37,9 +40,14 @@ class ContaActivity : BaseNavigationActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Atualiza a interface sempre que o usuário retornar a esta tela
         carregarDadosDoBancoLocal()
     }
 
+    /**
+     * Recupera os dados do perfil do usuário do banco de dados local (Room)
+     * e atualiza os elementos visuais da tela.
+     */
     private fun carregarDadosDoBancoLocal() {
         val usuarioId = sessionManager.obterUsuarioId()
 
@@ -48,7 +56,7 @@ class ContaActivity : BaseNavigationActivity() {
 
             runOnUiThread {
                 if (perfil != null) {
-                    // ID do XML possui erro de digitação original "view_mome_usuario", mapeado exatamente igual
+                    // Mapeamento dos dados do perfil para os campos de texto
                     findViewById<TextView>(R.id.view_mome_usuario).text = perfil.nome
                     findViewById<TextView>(R.id.view_email_usuario).text = perfil.email
                     findViewById<TextView>(R.id.view_nivel_usr).text = perfil.nivel.toString()
@@ -57,7 +65,7 @@ class ContaActivity : BaseNavigationActivity() {
                     findViewById<TextView>(R.id.view_num_avaliacoes).text = perfil.totalAvaliacoes.toString()
                     findViewById<TextView>(R.id.view_num_compras).text = perfil.totalCompras.toString()
                 } else {
-                    // Fallback de segurança usando dados básicos salvos na SharedPreferences do Login
+                    // Caso o perfil não esteja no banco, utiliza dados básicos da sessão
                     findViewById<TextView>(R.id.view_mome_usuario).text = sessionManager.obterUsuarioNome()
                     findViewById<TextView>(R.id.view_email_usuario).text = sessionManager.obterUsuarioEmail()
                 }
@@ -65,46 +73,46 @@ class ContaActivity : BaseNavigationActivity() {
         }.start()
     }
 
+    /**
+     * Define as ações de clique para os botões de navegação e logout.
+     */
     private fun configurarComponentesInterface() {
-        // Navegação para Minha Biblioteca
         findViewById<ConstraintLayout>(R.id.btn_biblioteca).setOnClickListener {
-            val intent = Intent(this, BibliotecaActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, BibliotecaActivity::class.java))
         }
 
-        // Navegação para Histórico de Compras
         findViewById<ConstraintLayout>(R.id.btn_compras).setOnClickListener {
-            val intent = Intent(this, HistoricoComprasActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, HistoricoComprasActivity::class.java))
         }
 
-        // Navegação para Minhas Avaliações
         findViewById<ConstraintLayout>(R.id.btn_avaliacoes).setOnClickListener {
-            val intent = Intent(this, HistoricoAvaliacoesActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, HistoricoAvaliacoesActivity::class.java))
         }
 
-        // Navegação para Detalhes do Usuário/Perfil
         findViewById<ConstraintLayout>(R.id.btn_usuario).setOnClickListener {
-            val intent = Intent(this, PerfilActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, PerfilActivity::class.java))
         }
 
-        // Ação de Logout do Aplicativo
         findViewById<ConstraintLayout>(R.id.btn_sair).setOnClickListener {
-            Thread {
-                // Limpa o cache do SQLite para segurança dos dados do usuário
-                database.jogoDao().limparBiblioteca()
-                sessionManager.encerrarSessao()
-
-                runOnUiThread {
-                    Toast.makeText(this, "Sessão encerrada com sucesso", Toast.LENGTH_SHORT).show()
-                    val intent = Intent(this, MainLoginActivity::class.java)
-                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(intent)
-                    finish()
-                }
-            }.start()
+            realizarLogout()
         }
+    }
+
+    /**
+     * Limpa os dados sensíveis do usuário, encerra a sessão e retorna à tela de login.
+     */
+    private fun realizarLogout() {
+        Thread {
+            database.jogoDao().limparBiblioteca()
+            sessionManager.encerrarSessao()
+
+            runOnUiThread {
+                Toast.makeText(this, "Sessão encerrada com sucesso", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, MainLoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                finish()
+            }
+        }.start()
     }
 }

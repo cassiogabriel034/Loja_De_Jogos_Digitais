@@ -9,60 +9,69 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.loja_de_jogos_digitais.api.RetrofitClient
-import android.content.Intent // Adicione isso lá no topo junto com os outros imports, se não tiver.
+import android.content.Intent
 import com.example.loja_de_jogos_digitais.adapter.JogoCarrosselAdapter
-
-// 👇 ADICIONE ESTA LINHA AQUI 👇
 import com.example.loja_de_jogos_digitais.model.Jogo
-
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+
+/**
+ * Activity principal que representa a loja (Home).
+ * Exibe banners de recomendação, jogos mais avaliados e mais vendidos.
+ * Estende BaseNavigationActivity para herdar a funcionalidade do menu inferior.
+ */
 class MainHomeActivity : BaseNavigationActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main_store)
+        
         configurarMenuInferior()
-
-        // Adicione dentro do onCreate() da MainHomeActivity
-
-        val btnPerfil = findViewById<ImageView>(R.id.btn_Perfil)
-        val menuPerfilFixo = findViewById<ImageView>(R.id.icone_usuario)
-
-        val intentParaConta = Intent(this, ContaActivity::class.java)
-
-        // Clique no logo do usuário no topo
-        btnPerfil.setOnClickListener {
-            startActivity(intentParaConta)
-        }
-
-        // Clique no ícone de usuário no menu inferior
-        menuPerfilFixo.setOnClickListener {
-            startActivity(intentParaConta)
-        }
-
+        inicializarComponentesPerfil()
         configurarBusca()
 
-        // Chamadas reais para a sua API!
+        // Carregamento inicial de dados via API
         carregarBannerRecomendado()
         carregarMaisAvaliados()
         carregarMaisVendidos()
     }
 
+    /**
+     * Configura os atalhos para a tela de conta/perfil localizados no topo e no menu.
+     */
+    private fun inicializarComponentesPerfil() {
+        val btnPerfil = findViewById<ImageView>(R.id.btn_Perfil)
+        val menuPerfilFixo = findViewById<ImageView>(R.id.icone_usuario)
+        val intentParaConta = Intent(this, ContaActivity::class.java)
+
+        btnPerfil.setOnClickListener {
+            startActivity(intentParaConta)
+        }
+
+        menuPerfilFixo.setOnClickListener {
+            startActivity(intentParaConta)
+        }
+    }
+
+    /**
+     * Prepara o campo de busca para funcionar como um botão de redirecionamento 
+     * para a activity de pesquisa detalhada.
+     */
     private fun configurarBusca() {
         val txtBusca = findViewById<EditText>(R.id.txtBusca)
         txtBusca.isFocusable = false
         txtBusca.isClickable = true
 
         txtBusca.setOnClickListener {
-            // 1. Criamos a "intenção" de sair desta tela (this) e ir para a tela de busca (SearchActivity)
             val intent = Intent(this, BuscaActivity::class.java)
-
-            // 2. Damos a ordem para o Android iniciar a nova tela
             startActivity(intent)
-        }}
+        }
+    }
 
+    /**
+     * Busca o jogo em destaque recomendado para o usuário e exibe no banner principal.
+     */
     private fun carregarBannerRecomendado() {
         RetrofitClient.instance.getJogosRecomendados(1).enqueue(object : Callback<List<Jogo>> {
             override fun onResponse(call: Call<List<Jogo>>, response: Response<List<Jogo>>) {
@@ -76,19 +85,21 @@ class MainHomeActivity : BaseNavigationActivity() {
                         .into(imgRecomendacao)
 
                     imgRecomendacao.setOnClickListener {
-                        // Substitua 'GameActivity' pelo nome real da sua tela de jogo
                         val intent = Intent(this@MainHomeActivity, JogoActivity::class.java)
-                        intent.putExtra("JOGO_ID", jogoDestaque.id) // Passando o ID na bagagem!
+                        intent.putExtra("JOGO_ID", jogoDestaque.id)
                         startActivity(intent)
+                    }
                 }
             }
-            }
             override fun onFailure(call: Call<List<Jogo>>, t: Throwable) {
-                Log.e("API_STORE", "Erro banner: ", t)
+                Log.e("API_STORE", "Falha ao carregar banner de recomendação", t)
             }
         })
     }
 
+    /**
+     * Busca e popula a lista de jogos com as melhores avaliações.
+     */
     private fun carregarMaisAvaliados() {
         RetrofitClient.instance.getJogosMaisAvaliados().enqueue(object : Callback<List<Jogo>> {
             override fun onResponse(call: Call<List<Jogo>>, response: Response<List<Jogo>>) {
@@ -100,11 +111,14 @@ class MainHomeActivity : BaseNavigationActivity() {
                 }
             }
             override fun onFailure(call: Call<List<Jogo>>, t: Throwable) {
-                Log.e("API_STORE", "Erro avaliados: ", t)
+                Log.e("API_STORE", "Falha ao carregar jogos mais avaliados", t)
             }
         })
     }
 
+    /**
+     * Busca e popula a lista de jogos com maior volume de vendas.
+     */
     private fun carregarMaisVendidos() {
         RetrofitClient.instance.getJogosMaisVendidos().enqueue(object : Callback<List<Jogo>> {
             override fun onResponse(call: Call<List<Jogo>>, response: Response<List<Jogo>>) {
@@ -116,9 +130,8 @@ class MainHomeActivity : BaseNavigationActivity() {
                 }
             }
             override fun onFailure(call: Call<List<Jogo>>, t: Throwable) {
-                Log.e("API_STORE", "Erro vendidos: ", t)
+                Log.e("API_STORE", "Falha ao carregar jogos mais vendidos", t)
             }
         })
     }
-
 }

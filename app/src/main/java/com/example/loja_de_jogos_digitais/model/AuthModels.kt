@@ -3,6 +3,12 @@ package com.example.loja_de_jogos_digitais.model
 import com.google.gson.annotations.SerializedName
 import com.example.loja_de_jogos_digitais.database.LocalBiblioteca
 
+/**
+ * Modelos de dados utilizados para comunicação com a API e transferência de informações entre camadas.
+ */
+
+// --- Autenticação ---
+
 data class LoginRequest(val email: String, val senha: String)
 
 data class LoginResponse(
@@ -25,6 +31,8 @@ data class CadastroResponse(
     val mensagem: String,
     @SerializedName("id_jogador") val idJogador: Int
 )
+
+// --- Catálogo e Jogos ---
 
 data class RespostaBuscaJogos(val total: Int, val jogos: List<Jogo>)
 
@@ -55,10 +63,25 @@ data class Avaliacao(
     @SerializedName("data_avaliacao") val dataAvaliacao: String
 )
 
+// --- Perfil e Usuário ---
+
 data class UsuarioDto(
     val id: Int, val nome: String, val email: String,
     val telefone: String, val localizacao: String, val cpf: String
 )
+
+data class MeusDadosResponse(
+    val id: Int, val nome: String, val email: String, val telefone: String,
+    val localizacao: String, val cpf: String, val xp: Int, val nivel: Int,
+    @SerializedName("total_jogos") val totalJogos: Int,
+    @SerializedName("total_avaliacoes") val totalAvaliacoes: Int,
+    @SerializedName("total_compras") val totalCompras: Int,
+    val apelidos: List<ApelidoDto>
+)
+
+data class ApelidoDto(val id: Int, val apelido: String)
+
+// --- Biblioteca e Sincronização ---
 
 data class SincronizarBibliotecaResponse(val total: Int, val biblioteca: List<ItemBibliotecaDto>)
 
@@ -73,37 +96,16 @@ data class ItemBibliotecaDto(
     @SerializedName("capa_url") val capaUrl: String?
 )
 
-data class SincronizarAvaliacoesResponse(val total: Int, val avaliacoes: List<AvaliacaoDto>)
-
-data class AvaliacaoDto(
-    @SerializedName("id_avaliacao") val idAvaliacao: Int,
-    @SerializedName("jogo_fk") val jogoFk: Int,
-    val titulo: String,
-    val nota: Int,
-    val comentario: String,
-    @SerializedName("data_avaliacao") val dataAvaliacao: String
-)
-
-data class MeusDadosResponse(
-    val id: Int, val nome: String, val email: String, val telefone: String,
-    val localizacao: String, val cpf: String, val xp: Int, val nivel: Int,
-    @SerializedName("total_jogos") val totalJogos: Int,
-    @SerializedName("total_avaliacoes") val totalAvaliacoes: Int,
-    @SerializedName("total_compras") val totalCompras: Int,
-    val apelidos: List<ApelidoDto>
-)
-
-data class ApelidoDto(val id: Int, val apelido: String)
-
-data class JogoCopiaLocal(val id: Int, val titulo: String, val capaResId: Int, var ultimaSessao: String)
-
 data class JogoBibliotecaUI(
     val titulo: String, var capaUrl: String, var ultimaSessao: String,
     var numeroCopias: Int, val copiasVinculadas: List<LocalBiblioteca>
 )
 
+// --- Compras ---
+
 data class CompraRequest(val jogo_fk: Int, val pagamento: String, val quantia: Int)
-data class CompraPresenteRequest(val jogo_fk: Int, val id_jogador_amigo: Int, val pagamento: String, val quantia: Int)
+// id_jogador_amigo alterado para String para aceitar tanto Nome quanto ID
+data class CompraPresenteRequest(val jogo_fk: Int, val id_jogador_amigo: String, val pagamento: String, val quantia: Int)
 data class CompraResponse(val mensagem: String, val id_compra: Int, val valor_pago: Double, val forma_pagamento: String)
 data class CompraPresenteResponse(val mensagem: String)
 
@@ -121,5 +123,21 @@ data class CompraDto(
     @SerializedName("data_solicitacao_devolucao") val dataSolicitacaoDevolucao: String?
 )
 
+// --- Avaliações (Envio) ---
+
+data class SincronizarAvaliacoesResponse(val total: Int, val avaliacoes: List<AvaliacaoDto>)
+
+data class AvaliacaoDto(
+    @SerializedName("id_avaliacao") val idAvaliacao: Int,
+    @SerializedName("jogo_fk") val jogoFk: Int,
+    val titulo: String,
+    val nota: Int,
+    val comentario: String,
+    @SerializedName("data_avaliacao") val dataAvaliacao: String
+)
+
 data class AvaliacaoRequest(val jogo_fk: Int, val nota: Double, val comentario: String)
 data class AvaliacaoResponse(val mensagem: String)
+
+// Modelo para testes ou uso local simples
+data class JogoCopiaLocal(val id: Int, val titulo: String, val capaResId: Int, var ultimaSessao: String)

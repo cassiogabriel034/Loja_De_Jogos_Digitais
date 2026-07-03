@@ -5,6 +5,10 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
+/**
+ * Ponto de acesso principal para a persistência de dados local do aplicativo.
+ * Define as entidades que compõem o banco de dados e as versões do schema.
+ */
 @Database(
     entities = [LocalBiblioteca::class, LocalCompra::class, LocalAvaliacao::class, LocalPerfil::class],
     version = 1,
@@ -12,21 +16,27 @@ import androidx.room.RoomDatabase
 )
 abstract class AppDatabase : RoomDatabase() {
 
+    /** Proporciona acesso ao DAO que contém os métodos de manipulação de dados. */
     abstract fun jogoDao(): JogoDao
 
     companion object {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
-        // O nome físico do arquivo do banco de dados no celular será "loja_jogos_database"
+        /**
+         * Retorna a instância única do banco de dados (Singleton).
+         * @param context Contexto da aplicação para inicialização do Room.
+         */
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
                     "loja_jogos_database"
-                ).allowMainThreadQueries() // Nota: Em produção o ideal é rodar em Background Coroutines, mas isso facilita seus testes iniciais
-                    .build()
+                )
+                // Habilitado para simplificar as operações de leitura durante o desenvolvimento.
+                .allowMainThreadQueries() 
+                .build()
                 INSTANCE = instance
                 instance
             }

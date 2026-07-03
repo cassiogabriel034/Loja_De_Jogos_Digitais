@@ -7,8 +7,15 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.loja_de_jogos_digitais.R
 
+/**
+ * Adaptador para exibição de uma lista simples de gêneros (strings).
+ * Utilizado geralmente em resultados de busca ou filtros.
+ */
 class GeneroAdapter(private val generos: List<String>) : RecyclerView.Adapter<GeneroAdapter.GeneroViewHolder>() {
 
+    /**
+     * ViewHolder que contém a referência para o campo de texto do gênero.
+     */
     class GeneroViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val txtGenero: TextView = view.findViewById(R.id.tvGeneroBusca)
     }

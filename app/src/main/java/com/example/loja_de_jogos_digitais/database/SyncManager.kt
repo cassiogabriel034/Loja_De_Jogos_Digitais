@@ -7,15 +7,24 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
+/**
+ * Responsável por coordenar a sincronização de dados entre a API remota e o banco de dados local.
+ * Garante que as informações de perfil, biblioteca, compras e avaliações estejam atualizadas offline.
+ */
 class SyncManager(private val context: Context) {
 
     private val db = AppDatabase.getDatabase(context)
     private val sessionManager = SessionManager(context)
 
-    // Token formatado para as requisições autenticadas
+    /**
+     * Retorna o token de autenticação formatado para o header das requisições.
+     */
     private val tokenHeader: String
         get() = "Bearer ${sessionManager.obterToken() ?: ""}"
 
+    /**
+     * Executa o fluxo completo de sincronização de todos os módulos do usuário.
+     */
     fun sincronizarTudo(onCompletado: (Boolean) -> Unit = {}) {
         if (!sessionManager.estaLogado()) {
             onCompletado(false)
@@ -32,6 +41,9 @@ class SyncManager(private val context: Context) {
         }
     }
 
+    /**
+     * Atualiza as informações de perfil e estatísticas do usuário no banco local.
+     */
     fun sincronizarPerfil(onPronto: () -> Unit) {
         RetrofitClient.instance.getMeusDados(tokenHeader).enqueue(object : Callback<MeusDadosResponse> {
             override fun onResponse(call: Call<MeusDadosResponse>, response: Response<MeusDadosResponse>) {
@@ -43,7 +55,6 @@ class SyncManager(private val context: Context) {
                         xp = dados.xp, nivel = dados.nivel, totalJogos = dados.totalJogos,
                         totalAvaliacoes = dados.totalAvaliacoes, totalCompras = dados.totalCompras
                     )
-                    // Executa em thread separada para não travar a UI
                     Thread {
                         db.jogoDao().salvarPerfil(perfilLocal)
                         onPronto()
@@ -54,33 +65,29 @@ class SyncManager(private val context: Context) {
         })
     }
 
+    /**
+     * Sincroniza a biblioteca de jogos. Realiza chamadas adicionais para obter as URLs das capas,
+     * garantindo que a visualização offline contenha as imagens.
+     */
     fun sincronizarBiblioteca(onPronto: () -> Unit) {
         RetrofitClient.instance.getBibliotecaSinc(tokenHeader).enqueue(object : Callback<SincronizarBibliotecaResponse> {
             override fun onResponse(call: Call<SincronizarBibliotecaResponse>, response: Response<SincronizarBibliotecaResponse>) {
                 if (response.isSuccessful && response.body() != null) {
-
-                    // Pegamos a lista que veio sem imagem
                     val itensBibliotecaApi = response.body()!!.biblioteca
 
                     Thread {
-                        // Mapeia cada item buscando os detalhes do jogo na API
                         val listaLocal = itensBibliotecaApi.map { item ->
                             var urlCapaEncontrada = ""
-
                             try {
-                                // 🌟 BUSCA EM TEMPO REAL: Chama a rota /jogos/{id} usando o jogoFk
-                                // Usamos .execute() porque já estamos dentro de uma Thread secundária!
+                                // Busca detalhes específicos do jogo para capturar a imagem (Thumbnail)
                                 val respostaDetalheJogo = RetrofitClient.instance.getJogoDetalhes(item.jogoFk).execute()
-
                                 if (respostaDetalheJogo.isSuccessful && respostaDetalheJogo.body() != null) {
-                                    // Captura a propriedade 'imagem_thumb' que você descobriu no JSON
                                     urlCapaEncontrada = respostaDetalheJogo.body()!!.imagemThumb ?: ""
                                 }
                             } catch (e: Exception) {
-                                e.printStackTrace() // Caso o servidor caia ou dê timeout, evita fechar o app
+                                e.printStackTrace()
                             }
 
-                            // Cria o objeto final para o Room com a URL preenchida
                             LocalBiblioteca(
                                 idBiblioteca = item.idBiblioteca,
                                 jogoFk = item.jogoFk,
@@ -89,20 +96,22 @@ class SyncManager(private val context: Context) {
                                 classificacaoIndicativa = item.classificacaoIndicativa,
                                 dataAquisicao = item.dataAquisicao,
                                 ultimaSessao = "Sem Registros",
-                                capaUrl = urlCapaEncontrada // 🌟 Agora ela não estará mais vazia!
+                                capaUrl = urlCapaEncontrada
                             )
                         }
 
-                        // Salva a lista completa e atualizada no SQLite do celular
                         db.jogoDao().salvarBiblioteca(listaLocal)
                         onPronto()
                     }.start()
-
                 } else onPronto()
             }
             override fun onFailure(call: Call<SincronizarBibliotecaResponse>, t: Throwable) { onPronto() }
         })
     }
+
+    /**
+     * Atualiza o histórico local de compras do usuário.
+     */
     fun sincronizarCompras(onPronto: () -> Unit) {
         RetrofitClient.instance.getComprasSinc(tokenHeader).enqueue(object : Callback<SincronizarComprasResponse> {
             override fun onResponse(call: Call<SincronizarComprasResponse>, response: Response<SincronizarComprasResponse>) {
@@ -120,6 +129,9 @@ class SyncManager(private val context: Context) {
         })
     }
 
+    /**
+     * Atualiza as avaliações feitas pelo usuário que estão registradas no servidor.
+     */
     fun sincronizarAvaliacoes(onPronto: () -> Unit) {
         RetrofitClient.instance.getAvaliacoesSinc(tokenHeader).enqueue(object : Callback<SincronizarAvaliacoesResponse> {
             override fun onResponse(call: Call<SincronizarAvaliacoesResponse>, response: Response<SincronizarAvaliacoesResponse>) {

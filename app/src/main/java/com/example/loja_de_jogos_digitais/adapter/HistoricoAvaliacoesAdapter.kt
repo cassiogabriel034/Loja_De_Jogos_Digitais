@@ -1,13 +1,19 @@
 package com.example.loja_de_jogos_digitais.adapter
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.example.loja_de_jogos_digitais.JogoActivity
 import com.example.loja_de_jogos_digitais.database.LocalAvaliacao
 import com.example.loja_de_jogos_digitais.R
 
+/**
+ * Adaptador para exibir o histórico de avaliações pessoais do usuário.
+ * Reutiliza o layout de item de avaliação, adaptando-o para mostrar o título do jogo.
+ */
 class HistoricoAvaliacoesAdapter(
     private val listaAvaliacoes: List<LocalAvaliacao>
 ) : RecyclerView.Adapter<HistoricoAvaliacoesAdapter.HistoricoViewHolder>() {
@@ -28,16 +34,19 @@ class HistoricoAvaliacoesAdapter(
     override fun onBindViewHolder(holder: HistoricoViewHolder, position: Int) {
         val avaliacao = listaAvaliacoes[position]
 
-        // 2. DESATIVAMOS o campo de subnome (e-mail)
         holder.txtSubnome.visibility = View.GONE
-
-        // 1. Usamos o campo de 'nome' para exibir o TÍTULO DO JOGO
         holder.txtTituloJogo.text = avaliacao.titulo
-
-        // 3. Preenchemos o restante dos dados
         holder.txtData.text = avaliacao.dataAvaliacao
         holder.txtNota.text = avaliacao.nota.toString()
         holder.txtComentario.text = avaliacao.comentario
+
+        // Navegação para a tela do jogo ao clicar no título
+        holder.txtTituloJogo.setOnClickListener {
+            val context = holder.itemView.context
+            val intent = Intent(context, JogoActivity::class.java)
+            intent.putExtra("JOGO_ID", avaliacao.jogoFk)
+            context.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int = listaAvaliacoes.size

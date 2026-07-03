@@ -5,11 +5,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.loja_de_jogos_digitais.R // Import do R adicionado
+import com.example.loja_de_jogos_digitais.R
 import com.example.loja_de_jogos_digitais.model.Avaliacao
 
+/**
+ * Adaptador para exibir a lista de avaliações de um jogo específico.
+ * Mapeia os dados de feedback dos usuários para os componentes visuais.
+ */
 class AvaliacaoAdapter(private var avaliacoes: List<Avaliacao>) : RecyclerView.Adapter<AvaliacaoAdapter.ViewHolder>() {
 
+    /**
+     * ViewHolder que referencia os elementos de texto da avaliação.
+     */
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val txtNome: TextView = view.findViewById(R.id.view_nome_avaliacao)
         val txtNota: TextView = view.findViewById(R.id.view_nota_avaliacao)
@@ -25,7 +32,6 @@ class AvaliacaoAdapter(private var avaliacoes: List<Avaliacao>) : RecyclerView.A
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val av = avaliacoes[position]
 
-        // Usando os novos nomes em camelCase do Model
         holder.txtNome.text = av.jogadorNome
         holder.txtNota.text = av.nota.toString()
         holder.txtComentario.text = av.comentario
@@ -34,6 +40,9 @@ class AvaliacaoAdapter(private var avaliacoes: List<Avaliacao>) : RecyclerView.A
 
     override fun getItemCount() = avaliacoes.size
 
+    /**
+     * Atualiza a lista interna de avaliações e refresh na interface.
+     */
     fun atualizarLista(novaLista: List<Avaliacao>) {
         avaliacoes = novaLista
         notifyDataSetChanged()

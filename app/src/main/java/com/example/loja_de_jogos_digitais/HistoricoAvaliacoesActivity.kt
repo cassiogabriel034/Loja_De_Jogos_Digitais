@@ -11,7 +11,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-// 🌟 AGORA HERDA DA NOSSA BASE CLASS MAGNÍFICA
+/**
+ * Activity que exibe o histórico de avaliações feitas pelo usuário.
+ * Recupera as notas e comentários salvos localmente e os apresenta em uma lista.
+ */
 class HistoricoAvaliacoesActivity : BaseNavigationActivity() {
 
     private lateinit var db: AppDatabase
@@ -22,27 +25,34 @@ class HistoricoAvaliacoesActivity : BaseNavigationActivity() {
         setContentView(R.layout.activity_historico_avaliacoes)
 
         db = AppDatabase.getDatabase(this)
-        recycler = findViewById(R.id.recyclerMinhasAvaliacoes)
-        recycler.layoutManager = LinearLayoutManager(this)
-
+        
+        inicializarComponentes()
         carregarAvaliacoes()
-
-        // 🌟 CHAMA O MENU INFERIOR AQUI
         configurarMenuInferior()
     }
 
+    /**
+     * Configura o RecyclerView para exibição da lista de avaliações.
+     */
+    private fun inicializarComponentes() {
+        recycler = findViewById(R.id.recyclerMinhasAvaliacoes)
+        recycler.layoutManager = LinearLayoutManager(this)
+    }
+
+    /**
+     * Recupera as avaliações do banco de dados Room de forma assíncrona.
+     */
     private fun carregarAvaliacoes() {
         lifecycleScope.launch {
-            // Busca as avaliações no banco de dados local em segundo plano
             val avaliacoes = withContext(Dispatchers.IO) {
                 db.jogoDao().obterMinhasAvaliacoes()
             }
 
             if (avaliacoes.isEmpty()) {
-                Toast.makeText(this@HistoricoAvaliacoesActivity, "Nenhuma avaliação encontrada.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@HistoricoAvaliacoesActivity, "Você ainda não avaliou nenhum jogo.", Toast.LENGTH_SHORT).show()
             }
 
-            // Envia os dados para o Adapter construir a lista
+            // Define o adaptador com os dados recuperados
             val adapter = HistoricoAvaliacoesAdapter(avaliacoes)
             recycler.adapter = adapter
         }

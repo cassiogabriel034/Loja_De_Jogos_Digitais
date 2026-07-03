@@ -4,12 +4,17 @@ import android.content.Intent
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
 
-// Tornamos a classe "open" (ou abstract) para que outras possam herdar dela
+/**
+ * Activity base que centraliza a lógica de navegação do menu inferior.
+ * Todas as Activities que possuem o menu de navegação comum devem herdar desta classe.
+ */
 abstract class BaseNavigationActivity : AppCompatActivity() {
 
-    // Método que será chamado pelas Activities filhas
+    /**
+     * Configura os listeners de clique para os ícones do menu inferior.
+     * Deve ser chamado no onCreate das classes filhas.
+     */
     protected fun configurarMenuInferior() {
-        // Encontra os botões e configura os cliques de forma segura (usando o ?.)
         findViewById<ImageView>(R.id.icone_biblioteca)?.setOnClickListener {
             navegarPara(BibliotecaActivity::class.java)
         }
@@ -31,16 +36,18 @@ abstract class BaseNavigationActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Executa a transição entre Activities, garantindo que a tela destino
+     * não seja a mesma que a atual e gerenciando a pilha de atividades.
+     */
     private fun navegarPara(destino: Class<*>) {
-        // Verifica se o destino NÃO É a tela atual (evita recarregar a tela em que já estamos)
         if (this::class.java != destino) {
             val intent = Intent(this, destino)
-
-            // FLAG_ACTIVITY_REORDER_TO_FRONT: Dica de ouro!
-            // Se a tela já estiver aberta na pilha, ele apenas traz ela para frente
-            // em vez de criar 50 instâncias da mesma tela e travar o app.
+            
+            // Traz a instância existente para frente se ela já estiver na pilha,
+            // otimizando o uso de memória e a experiência do usuário.
             intent.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
-
+            
             startActivity(intent)
         }
     }

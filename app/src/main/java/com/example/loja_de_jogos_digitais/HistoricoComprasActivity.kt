@@ -20,13 +20,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/**
+ * Activity que exibe o histórico de transações/compras do usuário.
+ * Permite a filtragem por método de pagamento e pesquisa por título do jogo.
+ */
 class HistoricoComprasActivity : BaseNavigationActivity() {
 
     private lateinit var db: AppDatabase
     private lateinit var adapter: HistoricoComprasAdapter
     private var listaTodasCompras = listOf<LocalCompra>()
 
-    // 🌟 NOVO: Mapa para guardar a relação (ID do Jogo -> URL da Capa)
+    // Relacionamento de ID do jogo com URL da capa para exibição na lista
     private var mapaDeCapas = mapOf<Int, String>()
 
     private var filtroAtual = "TODAS"
@@ -44,8 +48,6 @@ class HistoricoComprasActivity : BaseNavigationActivity() {
 
         db = AppDatabase.getDatabase(this)
 
-
-
         configurarRecyclerView()
         configurarBotoesFiltro()
         configurarBusca()
@@ -53,26 +55,28 @@ class HistoricoComprasActivity : BaseNavigationActivity() {
         carregarComprasEImagensDoBanco()
     }
 
+    /**
+     * Prepara a lista de compras para exibição.
+     */
     private fun configurarRecyclerView() {
         val rvCompras = findViewById<RecyclerView>(R.id.rvCompras)
         rvCompras.layoutManager = LinearLayoutManager(this)
-
-        // Inicializa o adapter passando a lista e o mapa vazios
         adapter = HistoricoComprasAdapter(emptyList(), emptyMap())
         rvCompras.adapter = adapter
     }
 
-    // 🌟 ATUALIZADO: Puxa o histórico e cruza os dados com as capas da Biblioteca
+    /**
+     * Recupera o histórico de compras e as capas dos jogos correspondentes
+     * do banco de dados local.
+     */
     private fun carregarComprasEImagensDoBanco() {
         lifecycleScope.launch {
             withContext(Dispatchers.IO) {
-                // 1. Pega todas as compras
+                // Recupera todas as compras registradas
                 listaTodasCompras = db.jogoDao().obterHistoricoCompras()
 
-                // 2. Pega toda a biblioteca local para extrair as capas
+                // Cruza dados com a biblioteca para obter URLs das imagens
                 val biblioteca = db.jogoDao().obterBiblioteca()
-
-                // 3. Monta o dicionário (ID do Jogo -> URL da Imagem)
                 val mapaTemp = mutableMapOf<Int, String>()
                 for (item in biblioteca) {
                     if (item.capaUrl.isNotEmpty()) {
@@ -81,11 +85,13 @@ class HistoricoComprasActivity : BaseNavigationActivity() {
                 }
                 mapaDeCapas = mapaTemp
             }
-            // 4. Aplica os filtros e atualiza a tela
             aplicarFiltros()
         }
     }
 
+    /**
+     * Configura os botões de filtro rápido por tipo de pagamento.
+     */
     private fun configurarBotoesFiltro() {
         btnFiltroTodos = findViewById(R.id.filtro_todos)
         btnFiltroDebito = findViewById(R.id.filtro_debito)
@@ -110,17 +116,19 @@ class HistoricoComprasActivity : BaseNavigationActivity() {
         }
     }
 
+    /**
+     * Altera a aparência dos botões de filtro para indicar qual está ativo.
+     */
     private fun atualizarVisualDosBotoesDeFiltro(botaoAtivo: TextView) {
         val todosBotoes = listOf(btnFiltroTodos, btnFiltroDebito, btnFiltroPix, btnFiltroCredito, btnFiltroBoleto)
         for (btn in todosBotoes) {
-            if (btn == botaoAtivo) {
-                btn.setBackgroundResource(R.drawable.bg_filtro_ativo)
-            } else {
-                btn.setBackgroundResource(R.drawable.bg_filtro_inativo)
-            }
+            btn.setBackgroundResource(if (btn == botaoAtivo) R.drawable.bg_filtro_ativo else R.drawable.bg_filtro_inativo)
         }
     }
 
+    /**
+     * Configura o campo de entrada de texto para filtragem dinâmica por nome do jogo.
+     */
     private fun configurarBusca() {
         val editBusca = findViewById<EditText>(R.id.edit_busca_compra)
         val btnLimparBusca = findViewById<ImageView>(R.id.icone_fecha)
@@ -136,20 +144,24 @@ class HistoricoComprasActivity : BaseNavigationActivity() {
         btnLimparBusca.setOnClickListener { editBusca.text.clear() }
     }
 
+    /**
+     * Combina os filtros de pagamento e texto para atualizar a lista exibida no RecyclerView.
+     */
     private fun aplicarFiltros() {
         var listaFiltrada = listaTodasCompras
 
+        // Filtro por método de pagamento
         if (filtroAtual != "TODAS") {
             listaFiltrada = listaFiltrada.filter { it.pagamento == filtroAtual }
         }
 
+        // Filtro por termo de busca
         if (textoBusca.isNotEmpty()) {
             listaFiltrada = listaFiltrada.filter {
                 it.titulo.contains(textoBusca, ignoreCase = true)
             }
         }
 
-        // 🌟 ATUALIZADO: Passa a lista filtrada E o mapa de capas para o Adapter!
         adapter.atualizarLista(listaFiltrada, mapaDeCapas)
     }
 }
