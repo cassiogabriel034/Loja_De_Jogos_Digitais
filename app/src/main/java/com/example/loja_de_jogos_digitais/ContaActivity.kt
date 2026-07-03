@@ -11,7 +11,7 @@ import com.example.loja_de_jogos_digitais.database.SessionManager
 import com.example.loja_de_jogos_digitais.database.AppDatabase
 import com.example.loja_de_jogos_digitais.database.SyncManager
 
-class ContaActivity : AppCompatActivity() {
+class ContaActivity : BaseNavigationActivity() {
 
     private lateinit var sessionManager: SessionManager
     private lateinit var database: AppDatabase
@@ -20,6 +20,7 @@ class ContaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_conta)
+
 
         sessionManager = SessionManager(this)
         database = AppDatabase.getDatabase(this)
@@ -31,7 +32,7 @@ class ContaActivity : AppCompatActivity() {
         }
 
         configurarComponentesInterface()
-        configurarNavegacaoInferior()
+        configurarMenuInferior()
     }
 
     override fun onResume() {
@@ -105,29 +106,5 @@ class ContaActivity : AppCompatActivity() {
                 }
             }.start()
         }
-    }
-
-    private fun configurarNavegacaoInferior() {
-        findViewById<ImageView>(R.id.icone_compras).setOnClickListener {
-            startActivity(Intent(this, MainHomeActivity::class.java))
-            finish()
-        }
-
-        findViewById<ImageView>(R.id.icone_biblioteca).setOnClickListener {
-            Toast.makeText(this, "Navegando para Biblioteca", Toast.LENGTH_SHORT).show()
-        }
-
-        findViewById<ImageView>(R.id.icone_compras).setOnClickListener {
-            val intent = Intent(this, HistoricoComprasActivity::class.java)
-            startActivity(intent)
-        }
-
-        findViewById<ImageView>(R.id.icone_avaliacoes).setOnClickListener {
-            val intent = Intent(this, HistoricoAvaliacoesActivity::class.java)
-            startActivity(intent)
-        }
-
-        // Altera opacidade ou estado para mostrar que a aba atual é a de perfil
-        findViewById<ImageView>(R.id.icone_usuario).alpha = 1.0f
     }
 }

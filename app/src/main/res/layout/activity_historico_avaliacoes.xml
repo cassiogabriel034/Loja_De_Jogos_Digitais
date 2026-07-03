@@ -48,23 +48,21 @@
 
     <LinearLayout
         android:id="@+id/bottomNavigation"
-        android:layout_width="0dp"
-        android:layout_height="70dp"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
         android:background="#000000"
-        android:gravity="center"
         android:orientation="horizontal"
-        android:weightSum="5"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent">
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <ImageView
             android:id="@+id/icone_biblioteca"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
-            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
@@ -72,31 +70,41 @@
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
-            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/icone_casa"
+            android:id="@+id/icone_home"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"
-            android:scaleType="fitCenter"
-            android:src="@drawable/icone_casa" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/icone_casa"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <ImageView
             android:id="@+id/icone_usuario"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
-            android:scaleType="fitCenter"
-            android:src="@drawable/icone_usuario" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/icone_usuario"
+            tools:ignore="TouchTargetSizeCheck" />
 
         <ImageView
             android:id="@+id/icone_avaliacoes"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
-            android:scaleType="fitCenter"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
             android:src="@drawable/icone_avaliacao" />
     </LinearLayout>
 

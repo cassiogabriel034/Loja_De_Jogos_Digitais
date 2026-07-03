@@ -157,7 +157,7 @@
     </ScrollView>
 
     <LinearLayout
-        android:id="@+id/bottomNavigationGroup"
+        android:id="@+id/bottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="64dp"
         android:background="#000000"
