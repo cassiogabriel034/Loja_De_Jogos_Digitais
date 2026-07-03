@@ -7,18 +7,14 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
-import android.widget.Button
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.loja_de_jogos_digitais.adapter.AvaliacaoAdapter
 import com.example.loja_de_jogos_digitais.api.RetrofitClient
+import com.example.loja_de_jogos_digitais.database.AppDatabase
 import com.example.loja_de_jogos_digitais.database.SessionManager
 import com.example.loja_de_jogos_digitais.database.SyncManager
 import com.example.loja_de_jogos_digitais.model.*
@@ -27,16 +23,19 @@ import retrofit2.Callback
 import retrofit2.Response
 import com.example.loja_de_jogos_digitais.adapter.JogoDetalheGeneroAdapter
 
-class JogoActivity : AppCompatActivity() {
+class JogoActivity : BaseNavigationActivity() {
 
     private lateinit var avaliacaoAdapter: AvaliacaoAdapter
-    private var jogoAtual: Jogo? = null // Guardamos o jogo carregado para usar no Dialog
+    private var jogoAtual: Jogo? = null
+    private lateinit var db: AppDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_jogo)
+        configurarMenuInferior()
 
-        // Suas configurações de Header e Menu...
+        db = AppDatabase.getDatabase(this)
+
         val imgUsuarioHeader = findViewById<ImageView>(R.id.imgUsuarioHeader)
         val iconeUsuario = findViewById<ImageView>(R.id.icone_usuario)
         val intentParaConta = Intent(this, ContaActivity::class.java)
@@ -48,6 +47,7 @@ class JogoActivity : AppCompatActivity() {
 
         if (jogoId != -1) {
             buscarDetalhesDoJogo(jogoId)
+            verificarPermissaoDeAvaliacao(jogoId)
         } else {
             Toast.makeText(this, "Erro ao carregar o jogo", Toast.LENGTH_SHORT).show()
             finish()
@@ -55,7 +55,6 @@ class JogoActivity : AppCompatActivity() {
 
         configurarRecyclerViewAvaliacoes()
 
-        // CONEXÃO DOS BOTÕES DE COMPRA E PRESENTE AQUI:
         findViewById<Button>(R.id.btn_comprar).setOnClickListener {
             jogoAtual?.let { abrirDialogCompra(it, isPresente = false) }
         }
@@ -63,12 +62,14 @@ class JogoActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_presentear).setOnClickListener {
             jogoAtual?.let { abrirDialogCompra(it, isPresente = true) }
         }
+
+        configurarBotaoAvaliar(jogoId)
     }
 
     private fun configurarRecyclerViewAvaliacoes() {
         val rvAvaliacoes = findViewById<RecyclerView>(R.id.recyclerAvaliacoes)
         rvAvaliacoes.layoutManager = LinearLayoutManager(this)
-        avaliacaoAdapter = AvaliacaoAdapter(emptyList<Avaliacao>())
+        avaliacaoAdapter = AvaliacaoAdapter(emptyList())
         rvAvaliacoes.adapter = avaliacaoAdapter
     }
 
@@ -76,10 +77,8 @@ class JogoActivity : AppCompatActivity() {
         RetrofitClient.instance.getJogoDetalhes(id).enqueue(object : Callback<Jogo> {
             override fun onResponse(call: Call<Jogo>, response: Response<Jogo>) {
                 if (response.isSuccessful && response.body() != null) {
-                    jogoAtual = response.body()!! // Salva globalmente
+                    jogoAtual = response.body()!!
                     preencherTela(jogoAtual!!)
-                } else {
-                    Toast.makeText(this@JogoActivity, "Jogo não encontrado", Toast.LENGTH_SHORT).show()
                 }
             }
             override fun onFailure(call: Call<Jogo>, t: Throwable) {
@@ -106,7 +105,6 @@ class JogoActivity : AppCompatActivity() {
         txtPublicadora.text = jogo.publicadora
         txtTituloAnalise.text = jogo.titulo
 
-        // Verifica se é grátis para mudar o texto
         if (jogo.preco == 0.0) {
             txtPreco.text = "Grátis"
         } else {
@@ -119,13 +117,91 @@ class JogoActivity : AppCompatActivity() {
 
         val rvGeneros = findViewById<RecyclerView>(R.id.recycler_generos)
         rvGeneros.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
-        rvGeneros.adapter = JogoDetalheGeneroAdapter(jogo.generos ?: emptyList<Genero>())
-        avaliacaoAdapter.atualizarLista(jogo.avaliacoes ?: emptyList<Avaliacao>())
+        rvGeneros.adapter = JogoDetalheGeneroAdapter(jogo.generos ?: emptyList())
+        avaliacaoAdapter.atualizarLista(jogo.avaliacoes ?: emptyList())
     }
 
-    // =========================================================================
-    // LÓGICA DO DIALOG DE COMPRAS
-    // =========================================================================
+    private fun verificarPermissaoDeAvaliacao(jogoId: Int) {
+        val editAvaliacao = findViewById<EditText>(R.id.edit_avaliacao)
+        val editNota = findViewById<EditText>(R.id.edit_nota_jogo)
+        val btnEnviarAvaliacao = findViewById<Button>(R.id.btn_enviar_avaliacao)
+
+        val bibliotecaLocal = db.jogoDao().obterBiblioteca()
+        val possuiOJogo = bibliotecaLocal.any { it.jogoFk == jogoId }
+
+        val avaliacoesLocais = db.jogoDao().obterMinhasAvaliacoes()
+        val jaAvaliou = avaliacoesLocais.any { it.jogoFk == jogoId }
+
+        if (!possuiOJogo) {
+            editAvaliacao.isEnabled = false
+            editAvaliacao.setText("Você só pode avaliar jogos que possui na sua biblioteca.")
+            editNota.visibility = View.GONE
+            btnEnviarAvaliacao.visibility = View.GONE
+        } else if (jaAvaliou) {
+            editAvaliacao.isEnabled = false
+            editAvaliacao.setText("Você já avaliou este jogo.")
+            editNota.visibility = View.GONE
+            btnEnviarAvaliacao.visibility = View.GONE
+        } else {
+            editAvaliacao.isEnabled = true
+            editAvaliacao.text.clear()
+            editNota.visibility = View.VISIBLE
+            btnEnviarAvaliacao.visibility = View.VISIBLE
+        }
+    }
+
+    private fun configurarBotaoAvaliar(jogoId: Int) {
+        val btnEnviar = findViewById<Button>(R.id.btn_enviar_avaliacao)
+        val editAvaliacao = findViewById<EditText>(R.id.edit_avaliacao)
+        val editNota = findViewById<EditText>(R.id.edit_nota_jogo)
+
+        btnEnviar.setOnClickListener {
+            val comentario = editAvaliacao.text.toString().trim()
+            val notaString = editNota.text.toString().trim()
+
+            if (comentario.isEmpty() || notaString.isEmpty()) {
+                Toast.makeText(this, "Preencha a nota e o comentário.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val nota = notaString.toDoubleOrNull()
+            if (nota == null || nota < 0 || nota > 5) {
+                Toast.makeText(this, "A nota deve ser entre 0 e 5.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            btnEnviar.isEnabled = false
+            btnEnviar.text = "ENVIANDO..."
+
+            val sessionManager = SessionManager(this)
+            val token = "Bearer ${sessionManager.obterToken()}"
+            val request = AvaliacaoRequest(jogoId, nota, comentario)
+
+            RetrofitClient.instance.enviarAvaliacao(token, request).enqueue(object : Callback<AvaliacaoResponse> {
+                override fun onResponse(call: Call<AvaliacaoResponse>, response: Response<AvaliacaoResponse>) {
+                    if (response.isSuccessful) {
+                        Toast.makeText(this@JogoActivity, "Avaliação enviada!", Toast.LENGTH_SHORT).show()
+                        val syncManager = SyncManager(this@JogoActivity)
+                        syncManager.sincronizarAvaliacoes {
+                            runOnUiThread {
+                                verificarPermissaoDeAvaliacao(jogoId)
+                                buscarDetalhesDoJogo(jogoId)
+                            }
+                        }
+                    } else {
+                        btnEnviar.isEnabled = true
+                        btnEnviar.text = "ENVIAR"
+                        Toast.makeText(this@JogoActivity, "Falha ao avaliar.", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                override fun onFailure(call: Call<AvaliacaoResponse>, t: Throwable) {
+                    btnEnviar.isEnabled = true
+                    btnEnviar.text = "ENVIAR"
+                    Toast.makeText(this@JogoActivity, "Erro de conexão.", Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
+    }
 
     private fun abrirDialogCompra(jogo: Jogo, isPresente: Boolean) {
         val dialogView = layoutInflater.inflate(R.layout.dialog_comprar, null)
@@ -149,27 +225,17 @@ class JogoActivity : AppCompatActivity() {
         val btnPgBoleto = dialogView.findViewById<Button>(R.id.btnPgBoleto)
 
         var metodoPagamentoSelecionado = ""
-
-        // 1. Regra UI: Esconder Box de Nome caso NÃO seja presente
         boxNomeJogador.visibility = if (isPresente) View.VISIBLE else View.GONE
 
-        // 2. Regra UI: Jogo Grátis (Preço == 0)
         if (jogo.preco == 0.0) {
             btnPgGratis.visibility = View.VISIBLE
             metodoPagamentoSelecionado = "GRATIS"
             tvTotalCompra.text = "TOTAL: GRÁTIS"
-
-            val botoesPagos = listOf(btnPgPix, btnPgCredito, btnPgBoleto)
-            botoesPagos.forEach {
-                it.isEnabled = false
-                it.alpha = 0.3f
-            }
+            listOf(btnPgPix, btnPgCredito, btnPgBoleto).forEach { it.isEnabled = false; it.alpha = 0.3f }
         } else {
             btnPgGratis.visibility = View.GONE
             tvTotalCompra.text = String.format("TOTAL: R$ %.2f", jogo.preco).replace(".", ",")
-
-            val botoesPagos = listOf(btnPgPix, btnPgCredito, btnPgBoleto)
-            botoesPagos.forEach { btn ->
+            listOf(btnPgPix, btnPgCredito, btnPgBoleto).forEach { btn ->
                 btn.setOnClickListener {
                     metodoPagamentoSelecionado = (it as Button).text.toString().uppercase()
                     Toast.makeText(this, "Pagamento: $metodoPagamentoSelecionado", Toast.LENGTH_SHORT).show()
@@ -181,8 +247,7 @@ class JogoActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
                 if (jogo.preco > 0.0) {
                     val qtd = s?.toString()?.toIntOrNull() ?: 1
-                    val total = jogo.preco * qtd
-                    tvTotalCompra.text = String.format("TOTAL: R$ %.2f", total).replace(".", ",")
+                    tvTotalCompra.text = String.format("TOTAL: R$ %.2f", jogo.preco * qtd).replace(".", ",")
                 }
             }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -192,79 +257,56 @@ class JogoActivity : AppCompatActivity() {
         btnCancelarCompra.setOnClickListener { dialog.dismiss() }
 
         btnConfirmarCompra.setOnClickListener {
-            val quantidadeStr = editQuantidadeCompras.text.toString()
-            val quantidade = if (quantidadeStr.isNotEmpty()) quantidadeStr.toInt() else 1
-
+            val quantidade = editQuantidadeCompras.text.toString().toIntOrNull() ?: 1
             if (metodoPagamentoSelecionado.isEmpty()) {
                 Toast.makeText(this, "Selecione uma forma de pagamento!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val sessionManager = SessionManager(this)
-            val tokenHeader = "Bearer ${sessionManager.obterToken()}"
-
             btnConfirmarCompra.isEnabled = false
             btnConfirmarCompra.text = "PROCESSANDO..."
 
-            if (isPresente) {
-                // Tenta converter o texto para Int (para testes na API), se falhar usa o ID 1
-                val idAmigo = editNomeCompras.text.toString().toIntOrNull() ?: 1
-                val request = CompraPresenteRequest(jogo.id, idAmigo, metodoPagamentoSelecionado, quantidade)
+            val tokenHeader = "Bearer ${SessionManager(this).obterToken()}"
 
-                RetrofitClient.instance.comprarPresente(tokenHeader, request).enqueue(object : Callback<CompraPresenteResponse> {
+            if (isPresente) {
+                val idAmigo = editNomeCompras.text.toString().toIntOrNull() ?: 1
+                RetrofitClient.instance.comprarPresente(tokenHeader, CompraPresenteRequest(jogo.id, idAmigo, metodoPagamentoSelecionado, quantidade)).enqueue(object : Callback<CompraPresenteResponse> {
                     override fun onResponse(call: Call<CompraPresenteResponse>, response: Response<CompraPresenteResponse>) {
                         if (response.isSuccessful) {
                             Toast.makeText(this@JogoActivity, response.body()?.mensagem, Toast.LENGTH_LONG).show()
                             sincronizarEFechar(dialog)
                         } else {
-                            btnConfirmarCompra.isEnabled = true
-                            btnConfirmarCompra.text = "COMPRAR"
-                            Toast.makeText(this@JogoActivity, "Falha ao presentear.", Toast.LENGTH_SHORT).show()
+                            btnConfirmarCompra.isEnabled = true; btnConfirmarCompra.text = "COMPRAR"
                         }
                     }
-                    override fun onFailure(call: Call<CompraPresenteResponse>, t: Throwable) {
-                        Toast.makeText(this@JogoActivity, "Erro de conexão.", Toast.LENGTH_SHORT).show()
-                    }
+                    override fun onFailure(call: Call<CompraPresenteResponse>, t: Throwable) { btnConfirmarCompra.isEnabled = true }
                 })
             } else {
-                val request = CompraRequest(jogo.id, metodoPagamentoSelecionado, quantidade)
-
-                RetrofitClient.instance.comprarJogo(tokenHeader, request).enqueue(object : Callback<CompraResponse> {
+                RetrofitClient.instance.comprarJogo(tokenHeader, CompraRequest(jogo.id, metodoPagamentoSelecionado, quantidade)).enqueue(object : Callback<CompraResponse> {
                     override fun onResponse(call: Call<CompraResponse>, response: Response<CompraResponse>) {
                         if (response.isSuccessful) {
                             Toast.makeText(this@JogoActivity, response.body()?.mensagem, Toast.LENGTH_LONG).show()
                             sincronizarEFechar(dialog)
                         } else {
-                            btnConfirmarCompra.isEnabled = true
-                            btnConfirmarCompra.text = "COMPRAR"
-                            Toast.makeText(this@JogoActivity, "Falha na compra.", Toast.LENGTH_SHORT).show()
+                            btnConfirmarCompra.isEnabled = true; btnConfirmarCompra.text = "COMPRAR"
                         }
                     }
-                    override fun onFailure(call: Call<CompraResponse>, t: Throwable) {
-                        Toast.makeText(this@JogoActivity, "Erro de conexão.", Toast.LENGTH_SHORT).show()
-                    }
+                    override fun onFailure(call: Call<CompraResponse>, t: Throwable) { btnConfirmarCompra.isEnabled = true }
                 })
             }
         }
-
         dialog.show()
     }
 
     private fun sincronizarEFechar(dialog: AlertDialog) {
         val syncManager = SyncManager(this)
-
-        // 1. Sincroniza o Histórico de Compras primeiro
         syncManager.sincronizarCompras {
-
-            // 2. Quando as compras terminarem, sincroniza a Biblioteca
             syncManager.sincronizarBiblioteca {
-
-                // 3. Volta para a Thread principal da Interface (UI) para fechar o popup
                 runOnUiThread {
-                    // Segurança: Só tenta fechar o dialog se a tela do jogo ainda estiver aberta
                     if (!isFinishing && !isDestroyed) {
                         dialog.dismiss()
-                        Toast.makeText(this, "Tudo pronto! Seu banco de dados foi atualizado.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, "Biblioteca atualizada!", Toast.LENGTH_SHORT).show()
+                        jogoAtual?.id?.let { verificarPermissaoDeAvaliacao(it) }
                     }
                 }
             }

@@ -1,43 +1,50 @@
 package com.example.loja_de_jogos_digitais
 
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
+import android.os.Bundle
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.loja_de_jogos_digitais.database.LocalAvaliacao
+import com.example.loja_de_jogos_digitais.adapter.HistoricoAvaliacoesAdapter
+import com.example.loja_de_jogos_digitais.database.AppDatabase
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-class HistoricoAvaliacoesAdapter(
-    private val listaAvaliacoes: List<LocalAvaliacao>
-) : RecyclerView.Adapter<HistoricoAvaliacoesAdapter.HistoricoViewHolder>() {
+// 🌟 AGORA HERDA DA NOSSA BASE CLASS MAGNÍFICA
+class HistoricoAvaliacoesActivity : BaseNavigationActivity() {
 
-    class HistoricoViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val txtTituloJogo: TextView = view.findViewById(R.id.view_nome_avaliacao)
-        val txtSubnome: TextView = view.findViewById(R.id.view_subnome_avaliacao)
-        val txtData: TextView = view.findViewById(R.id.data_avaliacao)
-        val txtNota: TextView = view.findViewById(R.id.view_nota_avaliacao)
-        val txtComentario: TextView = view.findViewById(R.id.view_comentario_avaliacao)
+    private lateinit var db: AppDatabase
+    private lateinit var recycler: RecyclerView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_historico_avaliacoes)
+
+        db = AppDatabase.getDatabase(this)
+        recycler = findViewById(R.id.recyclerMinhasAvaliacoes)
+        recycler.layoutManager = LinearLayoutManager(this)
+
+        carregarAvaliacoes()
+
+        // 🌟 CHAMA O MENU INFERIOR AQUI
+        configurarMenuInferior()
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoricoViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_avaliacao, parent, false)
-        return HistoricoViewHolder(view)
+    private fun carregarAvaliacoes() {
+        lifecycleScope.launch {
+            // Busca as avaliações no banco de dados local em segundo plano
+            val avaliacoes = withContext(Dispatchers.IO) {
+                db.jogoDao().obterMinhasAvaliacoes()
+            }
+
+            if (avaliacoes.isEmpty()) {
+                Toast.makeText(this@HistoricoAvaliacoesActivity, "Nenhuma avaliação encontrada.", Toast.LENGTH_SHORT).show()
+            }
+
+            // Envia os dados para o Adapter construir a lista
+            val adapter = HistoricoAvaliacoesAdapter(avaliacoes)
+            recycler.adapter = adapter
+        }
     }
-
-    override fun onBindViewHolder(holder: HistoricoViewHolder, position: Int) {
-        val avaliacao = listaAvaliacoes[position]
-
-        // 1. Usamos o campo de 'nome' para exibir o TÍTULO DO JOGO
-        holder.txtTituloJogo.text = avaliacao.titulo
-
-        // 2. DESATIVAMOS o campo de subnome (e-mail)
-        holder.txtSubnome.visibility = View.GONE
-
-        // 3. Preenchemos o restante dos dados
-        holder.txtData.text = avaliacao.dataAvaliacao
-        holder.txtNota.text = avaliacao.nota.toString()
-        holder.txtComentario.text = avaliacao.comentario
-    }
-
-    override fun getItemCount(): Int = listaAvaliacoes.size
 }

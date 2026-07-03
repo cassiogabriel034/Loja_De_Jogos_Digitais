@@ -15,7 +15,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class BuscaActivity : AppCompatActivity() {
+class BuscaActivity : BaseNavigationActivity() {
 
     private lateinit var adapter: JogoBuscaAdapter
     private lateinit var editBusca: EditText
@@ -23,6 +23,7 @@ class BuscaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_busca) // O nome do seu XML
+        configurarMenuInferior()
 
         val iconeUsuario = findViewById<ImageView>(R.id.icone_usuario)
 

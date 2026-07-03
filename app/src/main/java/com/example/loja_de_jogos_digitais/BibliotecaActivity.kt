@@ -17,7 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class BibliotecaActivity : AppCompatActivity() {
+class BibliotecaActivity : BaseNavigationActivity() {
 
     private val listaExibicaoUI = mutableListOf<JogoBibliotecaUI>()
     private lateinit var adapter: BibliotecaAdapter
@@ -26,6 +26,7 @@ class BibliotecaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_biblioteca)
+        configurarMenuInferior()
 
         // Inicializa o seu banco de dados real
         db = AppDatabase.getDatabase(this)

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#2A2626"
-    tools:context=".HistoricoAvaliacoesActivity">
+    tools:context=".HistoricoComprasActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/searchBar"
@@ -65,7 +65,7 @@
         android:layout_marginTop="16dp"
         android:gravity="center"
         android:orientation="horizontal"
-        android:weightSum="4"
+        android:weightSum="5"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/searchBar">
@@ -82,7 +82,7 @@
             android:text="Todas"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/filtro_debito"
@@ -96,7 +96,7 @@
             android:text="Débito"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/filtro_pix"
@@ -110,12 +110,13 @@
             android:text="PIX"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="11sp" />
 
         <TextView
             android:id="@+id/filtro_credito"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:background="@drawable/bg_filtro_inativo"
             android:fontFamily="@font/pixelifysans_semibold"
@@ -123,7 +124,20 @@
             android:text="Crédito"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="13sp" />
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/filtro_boleto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_filtro_inativo"
+            android:fontFamily="@font/pixelifysans_semibold"
+            android:paddingVertical="6dp"
+            android:text="Boleto"
+            android:textAlignment="center"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -162,7 +176,7 @@
             android:src="@drawable/icone_biblioteca" />
 
         <ImageView
-            android:id="@+id/icone_compras"
+            android:id="@+id/icone_compras_nav"
             android:layout_width="0dp"
             android:layout_height="32dp"
             android:layout_weight="1"
@@ -170,7 +184,7 @@
             android:src="@drawable/icone_compras" />
 
         <ImageView
-            android:id="@+id/icone_compras"
+            android:id="@+id/icone_casa"
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="1"

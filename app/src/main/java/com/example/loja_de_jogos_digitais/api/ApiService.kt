@@ -66,4 +66,10 @@ interface ApiService {
         @Header("Authorization") token: String,
         @Body request: CompraPresenteRequest
     ): Call<CompraPresenteResponse>
+
+    @POST("avaliacoes")
+    fun enviarAvaliacao(
+        @Header("Authorization") token: String,
+        @Body request: AvaliacaoRequest
+    ): Call<AvaliacaoResponse>
 }

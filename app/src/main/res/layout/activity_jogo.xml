@@ -44,10 +44,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
+                android:layout_marginEnd="16dp"
                 android:fontFamily="@font/pixelifysans_semibold"
                 android:text="Little Misfortune"
                 android:textColor="#EEEEEE"
                 android:textSize="27sp"
+                app:layout_constraintEnd_toStartOf="@id/imgUsuarioHeader"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
@@ -61,10 +63,17 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrier_header"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="txtTituloHeader,imgUsuarioHeader" />
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardImagemJogo"
                 android:layout_width="0dp"
-                android:layout_height="335dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="24dp"
@@ -72,15 +81,16 @@
                 app:cardCornerRadius="0dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtTituloHeader"
+                app:layout_constraintTop_toBottomOf="@id/barrier_header"
                 app:strokeColor="#FFFFFF"
                 app:strokeWidth="1.5dp">
 
                 <ImageView
                     android:id="@+id/view_imagem_jogo"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitCenter"
                     android:src="@android:color/darker_gray" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -117,7 +127,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/caixaInfo"
                 android:layout_width="0dp"
-                android:layout_height="117dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginEnd="24dp"
@@ -128,10 +138,13 @@
                 app:layout_constraintTop_toBottomOf="@id/view_descricao">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/grupoLancamento"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/grupoCriadores"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
@@ -155,11 +168,14 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/grupoCriadores"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/grupoLancamento"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <TextView
@@ -525,4 +541,5 @@
             android:scaleType="fitCenter"
             android:src="@drawable/icone_avaliacao" />
     </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

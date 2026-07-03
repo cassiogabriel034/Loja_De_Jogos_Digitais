@@ -28,6 +28,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:fontFamily="@font/pixelifysans_regular"
             android:text="Nome do Jogador"
             android:textColor="#FFFFFF"
@@ -43,6 +44,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:fontFamily="@font/pixelifysans_regular"
             android:text="email@jogador.com"
             android:textColor="#FFFFFF"
@@ -61,7 +63,7 @@
             android:text="DD/MM/AAAA"
             android:textColor="#FFFFFF"
             android:textSize="9sp"
-            android:visibility="visible"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@+id/view_subnome_avaliacao"
             app:layout_constraintStart_toStartOf="@+id/view_subnome_avaliacao"
             app:layout_constraintTop_toBottomOf="@+id/view_subnome_avaliacao" />
@@ -70,7 +72,6 @@
             android:id="@+id/view_nota_avaliacao"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="4dp"
             android:fontFamily="@font/pixelifysans_regular"
             android:text="4.5"
             android:textColor="#FFFFFF"
@@ -92,14 +93,17 @@
             android:id="@+id/view_comentario_avaliacao"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="8dp"
             android:fontFamily="@font/pixelifysans_regular"
             android:text="Comentário sobre o jogo vai aqui. Muito bom, recomendo!"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/iconeEstrela"
             app:layout_constraintStart_toStartOf="@+id/view_avatar_avaliacao"
-            app:layout_constraintTop_toBottomOf="@+id/view_nota_avaliacao" />
+            app:layout_constraintTop_toBottomOf="@+id/data_avaliacao"
+            app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

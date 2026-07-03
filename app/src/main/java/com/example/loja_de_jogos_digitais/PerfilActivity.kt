@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.loja_de_jogos_digitais.database.AppDatabase
 import com.example.loja_de_jogos_digitais.database.SessionManager
 
-class PerfilActivity : AppCompatActivity() {
+class PerfilActivity : BaseNavigationActivity() {
 
     private lateinit var db: AppDatabase
     private lateinit var sessionManager: SessionManager
@@ -57,27 +57,6 @@ class PerfilActivity : AppCompatActivity() {
         btnApagarConta.setOnClickListener {
             // Como ainda não temos a rota da API para apagar, deixamos um aviso
             Toast.makeText(this, "Função de apagar conta em desenvolvimento.", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private fun configurarMenuInferior() {
-        val bottomNav = findViewById<LinearLayout>(R.id.bottomNavigationGroup)
-
-        // Botão Biblioteca
-        bottomNav.findViewById<android.view.View>(R.id.icone_biblioteca)?.setOnClickListener {
-            startActivity(Intent(this, BibliotecaActivity::class.java))
-            finish()
-        }
-
-        // Botão Avaliações
-        bottomNav.findViewById<android.view.View>(R.id.icone_avaliacoes)?.setOnClickListener {
-            startActivity(Intent(this, HistoricoAvaliacoesActivity::class.java))
-            finish()
-        }
-
-        // Botão Perfil/Usuário (Já estamos nela, então não faz nada)
-        bottomNav.findViewById<android.view.View>(R.id.icone_usuario)?.setOnClickListener {
-            // Nada a fazer
         }
     }
 }

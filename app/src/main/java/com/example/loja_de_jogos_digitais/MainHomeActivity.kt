@@ -18,11 +18,12 @@ import com.example.loja_de_jogos_digitais.model.Jogo
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-class MainHomeActivity : AppCompatActivity() {
+class MainHomeActivity : BaseNavigationActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main_store)
+        configurarMenuInferior()
 
         // Adicione dentro do onCreate() da MainHomeActivity
 
